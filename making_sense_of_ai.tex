@@ -485,12 +485,6 @@ Because pretraining rewards accurate prediction of the training data rather than
 
 Although predicting the next token in a short sentence is a simple example, training on enormous and diverse datasets can lead models to learn complex relationships involving language, factual associations, mathematical structures, and other patterns.
 
-The result of pretraining is a model that can perform
-a variety of tasks, even when those tasks were not
-individually specified during training. This broad
-adaptability is a defining characteristic of foundation
-models \citep{Bommasani2021}.
-
 The history professor's question is much less predictable
 than the capital-city example. During pretraining, a model
 may encounter textbooks, scholarly discussions, and other
@@ -678,7 +672,7 @@ inference, stored conversations may later be used in a separate training
 process, depending on the provider's policies, account settings, and
 institutional agreements. These are distinct technical processes.
 
-\paragraph{Memory Features: The Model That Keeps Notes} Some AI applications offer ``memory'' features that appear to remember a user across conversations. An analogy is Leonard Shelby, the protagonist of Christopher Nolan’s film \emph{Memento} (2000). Leonard retains memories from before his injury but cannot form new lasting memories. He compensates by keeping photographs, written notes, and tattoos that allow him to recover information he would otherwise forget. His condition resembles that of the well-known neurological patient H.M., whose inability to form new long-term memories following brain surgery in 1953 helped establish our understanding of human memory \citep{Scoville1957HM}.
+\paragraph{Memory Features: The Model That Keeps Notes} Some AI applications offer ``memory'' features that appear to remember a user across conversations. An analogy is Leonard Shelby, the protagonist of Christopher Nolan’s film \emph{Memento} (2000). Leonard retains memories from before his injury but cannot form new lasting memories. He compensates by keeping photographs, written notes, and tattoos that allow him to recover information he would otherwise forget. His condition resembles that of the well-known neurological patient H.M., whose inability to form new long-term memories following brain surgery in 1953 helped establish our understanding of human memory \citep{Scoville1957}.
 
 A model's knowledge is likewise fixed when training ends. Within a conversation, the model can draw on a limited working memory, called its \emph{context window}, which holds the conversation and any supplied material. The model does not retain this context between conversations, although the application may store it and supply it again. An application's memory feature works like Leonard's notes: the application supplies information about earlier interactions without changing the model's parameters.
 
@@ -694,7 +688,7 @@ switch models mid-conversation, or collaborate with colleagues and students in s
 \subsection{Open-Weight Models and AI Sovereignty}
 
 \paragraph{Open-Weight Models}
-Some AI developers make the trained parameters, or weights, of their models available for others to download and use. These are called \textbf{open-weight models}. Examples include OpenAI's gpt-oss models and models distributed by other developers through repositories such as Hugging Face. Open-weight models can often be run on independently managed computing infrastructure and adapted for specialized applications. However, making model weights available does not necessarily mean that the training data, training procedures, or all supporting software are publicly available. The distinction between open-weight and open-source models depends on what components are disclosed and the terms under which they may be used \citep{OpenAI2025GPTOSS}.
+Some AI developers make the trained parameters, or weights, of their models available for others to download and use. These are called \textbf{open-weight models}. Examples include OpenAI's gpt-oss models, Amazon's Ergo, and models distributed by other developers through repositories such as Hugging Face. Open-weight models can often be run on independently managed computing infrastructure and adapted for specialized applications. However, making model weights available does not necessarily mean that the training data, training procedures, or all supporting software are publicly available. The distinction between open-weight and open-source models depends on what components are disclosed and the terms under which they may be used \citep{OpenAI2025GPTOSS,Amazon2026Ergo}.
 
 
 \paragraph{AI Sovereignty} refers to the ability of a country or organization to exercise control over the AI technologies it depends upon, including models, computing infrastructure, data, and their operation. Open-weight models can contribute to AI sovereignty by allowing organizations to operate models independently of their original developers. However, sovereignty also depends on access to computing resources, technical expertise, and other infrastructure. The term does not necessarily imply complete technological self-sufficiency \citep{Brookings2026Sovereignty}.
@@ -934,29 +928,19 @@ supporters versus opponents of AI.
 
 \section{Limitations and Critical Evaluation}\label{sec:limitations}
 
-\subsection{Task Dependence and Limits of Generalization}
+The capabilities of an AI system should not be confused
+with its reliability. A model may be capable of producing
+a sophisticated historical interpretation, scientific
+analysis, or business forecast without consistently
+producing correct results. Moreover, performance on
+one task does not necessarily predict performance on
+another.
 
-The capabilities of an AI system depend on more than the
-underlying model. They also depend on the information
-available to the system, the tools it can use, and the
-tasks it has been designed to perform. For example, a
-large language model may generate computer code, but
-an application equipped with a Python interpreter can
-also execute that code and analyze the results.
-Similarly, access to external databases or search
-tools can extend a model's capabilities beyond the
-information acquired during training. 
-In the Chicago ozone example, the useful output is not simply a persuasive account: it is a traceable analysis with identifiable observations, documented instrument and averaging details (such as detector type, calibration status, and sampling frequency), and reproducible calculations.
-
-Contemporary AI systems demonstrate a wide range of
-capabilities, including recognizing patterns, processing
-natural language, generating text and images, writing
-computer programs, analyzing data, and performing
-multistep tasks. Their performance, however, varies
-considerably across applications and subject areas.
-Success on a particular task or standardized benchmark
-does not necessarily imply comparable performance in
-other contexts \citep{Bommasani2021,NIST2024GenAI}.
+This distinction applies beyond the two recurring examples.
+An education professor evaluating a lesson-plan suggestion must check
+its fit to a particular learner population and instructional goal.
+A business professor reviewing an AI-generated market forecast must
+inspect its assumptions and sources, even if the arithmetic is correct.
 
 \subsection{Why AI Systems Can Produce Incorrect or Incomplete Results}
 
@@ -1011,20 +995,6 @@ even when they fit. An application may compensate by selecting or
 retrieving portions of a document rather than supplying all of it at once.
 
 \subsection{Reliability and Human Oversight}
-
-The capabilities of an AI system should not be confused
-with its reliability. A model may be capable of producing
-a sophisticated historical interpretation, scientific
-analysis, or business forecast without consistently
-producing correct results. Moreover, performance on
-one task does not necessarily predict performance on
-another.
-
-The same principle applies beyond the two recurring examples.
-An education professor evaluating a lesson-plan suggestion must check
-its fit to a particular learner population and instructional goal.
-A business professor reviewing an AI-generated market forecast must
-inspect its assumptions and sources, even if the arithmetic is correct.
 
 \paragraph{Interpretability}
 It is natural to assume that an AI system's reasoning can be
@@ -1110,7 +1080,7 @@ historical documents, so quotations, citations, and factual
 claims still require checking.
 The ozone assistant may instead
 retrieve actual EPA monitoring data and perform calculations
-with external tools. Even then, choosing an appropriate measure of ozone and accounting for detector types and calibration, sampling frequency and data averaging, seasonal variation, and changes in monitoring coverage require informed scientific judgment.
+with external tools. Even then, choosing an appropriate measure of ozone and accounting for detector types and calibration, sampling frequency and data averaging, seasonal variation, and changes in monitoring coverage require informed scientific judgment. The result should be a traceable analysis based on identifiable observations, documented methods, and reproducible calculations.
 In either case, the crucial question is not simply whether
 the response sounds convincing, but what information and methods
 the system actually used and how its conclusions can be checked.
