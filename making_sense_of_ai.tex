@@ -485,6 +485,12 @@ Because pretraining rewards accurate prediction of the training data rather than
 
 Although predicting the next token in a short sentence is a simple example, training on enormous and diverse datasets can lead models to learn complex relationships involving language, factual associations, mathematical structures, and other patterns.
 
+The result of pretraining is a model that can perform
+a variety of tasks, even when those tasks were not
+individually specified during training. This broad
+adaptability is a defining characteristic of foundation
+models \citep{Bommasani2021}.
+
 The history professor's question is much less predictable
 than the capital-city example. During pretraining, a model
 may encounter textbooks, scholarly discussions, and other
@@ -493,7 +499,8 @@ and ideas to the French Revolution. It is not usually trained
 on a single prescribed answer to the professor's question.
 Instead, training adjusts many parameters in ways that can
 support responses to questions the developers never specified
-individually.
+individually. This broad adaptability is a defining
+characteristic of foundation models \citep{Bommasani2021}.
 
 The Chicago ozone question illustrates a different limitation.
 A language model may encounter published descriptions of air-quality
@@ -506,13 +513,24 @@ broad exposure can support many tasks, but it should not be
 taken to imply that a language model reads, understands, or
 assesses evidence in the same way a person does.
 
-The comparison also breaks down in terms of \emph{sample efficiency}---how much data is required to learn. As a rough comparison of linguistic exposure, frontier LLMs are pretrained on trillions of tokens, whereas a human child acquires fluent language from tens to hundreds of millions of words---roughly four to five orders of magnitude less. The comparison is not exact: children learn continuously from active, multimodal experience, with different goals and prior structure, rather than from static next-token prediction alone \citep{Frank2023DataGap,Warstadt2023BabyLM,Patel2026DataBlackHole}.
+The comparison also breaks down in terms of \emph{sample
+efficiency}---how much data is required to learn. Frontier LLMs
+are pretrained on trillions of tokens, an amount of text that
+could take a person more than a hundred thousand years to read.
+A human child acquires fluent language from roughly four to five
+orders of magnitude less linguistic exposure
+\citep{Frank2023DataGap,Warstadt2023BabyLM,Patel2026DataBlackHole}.
+However, language is only a small fraction of a child's
+experience. The volume of visual information received during the
+first few years of life alone may be comparable to or greater
+than the volume of text used to train frontier LLMs, although
+these quantities are difficult to compare directly
+\citep{Koch2006Eye}. Children also benefit from evolved neural
+structures and learn through active interaction with the physical
+world, rather than primarily from representations of it.
+These differences complicate direct comparisons of human and
+machine learning efficiency.
 
-The result of pretraining is a model that can perform
-a variety of tasks, even when those tasks were not
-individually specified during training. This broad
-adaptability is a defining characteristic of foundation
-models \citep{Bommasani2021}.
 
 \subsection{Post-training}
 
@@ -660,24 +678,11 @@ inference, stored conversations may later be used in a separate training
 process, depending on the provider's policies, account settings, and
 institutional agreements. These are distinct technical processes.
 
-\paragraph{Memory Features: The Patient Who Keeps Notes}
-Some applications offer ``memory'' features that appear to remember a user
-across conversations. A helpful analogy is a person who cannot form new
-long-term memories, such as the well-known patient H.M., who after surgery
-in 1953 retained what he had learned before the operation but could no
-longer lay down new lasting memories of new events~\citep{scoville1957}. 
-A model's knowledge is likewise fixed when training ends.
-Within a conversation, the model can draw on a limited working memory,
-called its \emph{context window}, which holds the conversation and any
-supplied material. The \emph{model} does not retain this context between conversations, 
-although the \emph{application} may store it and supply it again.
-An application's memory feature works like a notebook: the application
-supplies notes about earlier interactions at the start of a new
-conversation, without changing the model's parameters. The analogy breaks
-down in two instructive ways. The model does not keep its own notes; the
-application decides what to save, often through a separate automated
-process. And unlike any human patient, the same model runs many
-independent conversations at once, none aware of the others.
+\paragraph{Memory Features: The Model That Keeps Notes} Some AI applications offer ``memory'' features that appear to remember a user across conversations. An analogy is Leonard Shelby, the protagonist of Christopher Nolan’s film \emph{Memento} (2000). Leonard retains memories from before his injury but cannot form new lasting memories. He compensates by keeping photographs, written notes, and tattoos that allow him to recover information he would otherwise forget. His condition resembles that of the well-known neurological patient H.M., whose inability to form new long-term memories following brain surgery in 1953 helped establish our understanding of human memory \citep{Scoville1957HM}.
+
+A model's knowledge is likewise fixed when training ends. Within a conversation, the model can draw on a limited working memory, called its \emph{context window}, which holds the conversation and any supplied material. The model does not retain this context between conversations, although the application may store it and supply it again. An application's memory feature works like Leonard's notes: the application supplies information about earlier interactions without changing the model's parameters.
+
+The analogy breaks down in two instructive ways. The model does not keep its own notes; the application decides what to save, often through a separate automated process. And unlike Leonard or H.M., the same model runs many independent conversations at once, none aware of the others.
 
 \paragraph{Multi-Model Platforms (BoodleBox)}
 Some applications provide access to models from multiple developers within a single workspace.
@@ -731,7 +736,7 @@ The harness runs the control loop that repeatedly feeds observations back to the
 For example, in a multistep research workflow---such as retrieving EPA ozone records, writing an analysis script, and plotting a twenty-year trend---the underlying model proposes what to do next, while the harness actually executes the script, captures error messages when a file format is unexpected, saves intermediate progress so work is not lost if the context window fills up, and pauses to ask for human approval before modifying files or sending results. Similarly, in software development or administrative tasks, a harness may maintain a structured task checklist, track version history so bad edits can be reverted, and run automated checks before allowing the agent to declare a task complete \citep{Anthropic2025Harnesses}. Because the harness shapes what an agent can see, remember, and do, two applications built on the exact same underlying model can perform very differently on benchmarks such as OSWorld and in everyday university work.
 
 \paragraph{Examples of AI Agents}
-As of November 2026, AI agents are available in applications that faculty, students, and staff may encounter. For example, ChatGPT Work can research information, navigate websites, use connected applications, and complete multistep tasks \citep{OpenAI2026Work}.
+As of December 2026, AI agents are available in applications that faculty, students, and staff may encounter. For example, ChatGPT Work can research information, navigate websites, use connected applications, and complete multistep tasks \citep{OpenAI2026Work}.
 Anthropic's Claude can work with files and tools across applications; these agent capabilities were introduced in 2026 as Claude Cowork and merged into the main Claude application in September 2026
 \citep{Anthropic2026Cowork}.
 Agents built using Microsoft's Copilot Studio can retrieve organizational information and use connected tools to perform business tasks \citep{Microsoft2026CopilotStudio}. Product names, capabilities, and availability may change.
@@ -915,6 +920,17 @@ Recursive self-improvement refers to a process in which improvements to an AI sy
 \paragraph{Artificial General Intelligence (AGI)} is a term commonly used to describe AI systems capable of performing a broad range of intellectual tasks at a level comparable to, or exceeding, human capabilities. There is no universally accepted definition of AGI, and consequently no universally agreed criterion for determining when it has been achieved \citep{StanfordHAIAGI}.
 
 AGI describes a proposed breadth of capabilities, whereas RSI describes a possible process of improvement. Both concepts feature prominently in discussions of AI's future, but predictions about their development and consequences remain uncertain.
+
+\paragraph{Competing Perspectives on AI's Future}
+Disagreement about these possibilities is often described with
+informal labels. \emph{Accelerationists} favor rapid AI
+development, emphasizing its potential benefits, while those who
+emphasize catastrophic or existential risks are sometimes called
+\emph{doomers}, an often pejorative term. Other critics question
+whether projected capabilities are realistic or focus on existing
+harms rather than hypothetical future ones. These perspectives
+are not mutually exclusive, and the debate cannot be reduced to
+supporters versus opponents of AI.
 
 \section{Limitations and Critical Evaluation}\label{sec:limitations}
 
@@ -1130,7 +1146,7 @@ AI models struggled most to identify gaps in explanations and to evaluate the do
 However, once these gaps and missing elements were flagged, AI models
 were able to recognize the issues and to suggest helpful revisions.
 
-As of November 2026, I do not think AI could have produced a document like this independently.
+As of December 2026, I do not think AI could have produced a document like this independently.
 While I believe it would have been possible to achieve a result of comparable quality without AI assistance,
 it would have required a much greater investment of time---perhaps an order of magnitude more.
 For works of this scope, AI's greatest contributions may be not to replace expertise or judgment,
