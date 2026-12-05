@@ -64,7 +64,7 @@
 \maketitle
 
 \begin{abstract}
-This document introduces artificial intelligence to faculty, students, and staff across academic disciplines. It explains how contemporary AI systems are trained and generate responses, and distinguishes AI models from the applications and agents built on them. It then examines why AI capabilities have advanced rapidly, why progress varies across tasks, and how that progress is measured. Finally, it explains why capability does not guarantee reliability. Two recurring examples---a historian's question about the French Revolution and an environmental scientist's question about ozone trends in Chicago---illustrate the document's central point: the important question about an AI response is not whether it sounds convincing, but what information and methods produced it and how its conclusions can be checked. The document focuses on foundational understanding rather than classroom pedagogy or institutional policy. It is intended to support AI literacy training and to serve as a reference. 
+This document introduces artificial intelligence to faculty, students, and staff across academic disciplines. It explains how contemporary AI systems are trained and generate responses, and distinguishes AI models from the applications and agents built on them. It examines why AI capabilities are advancing rapidly but unevenly, how progress is measured, and why capability does not guarantee reliability. Two recurring examples---a historian's question about the French Revolution and an environmental scientist's question about ozone trends in Chicago---illustrate the document's central point: the important question about an AI response is not whether it sounds convincing, but what information and methods produced it and how its conclusions can be checked. The document supports AI literacy training and serves as a reference, focusing on foundational understanding rather than classroom pedagogy or institutional policy.
 \end{abstract}
 
 \clearpage
@@ -101,9 +101,7 @@ A second professor asks an AI assistant how ground-level ozone in the Chicago re
 has changed over the past twenty years.
 The assistant may retrieve EPA monitoring data and calculate trends, but selecting an appropriate measure of ozone and evaluating the data still require scientific judgment. In either case, the crucial question is not simply whether the response sounds convincing, but what information and methods the system actually used and how its conclusions can be checked.
 
-These two cases will help distinguish what a model has learned from
-what an application can actually verify and do. The questions also
-arise in education, business, and many other disciplines.
+These examples distinguish what a model has learned from what an application can verify and do.
 
 \section{What Is Artificial Intelligence?}
 
@@ -115,7 +113,7 @@ making predictions, solving problems, and planning actions. The term
 encompasses many different technologies, some of which have been in
 widespread use for decades.
 
-Definitions of AI systems are not entirely uniform. The 
+The
 OECD\footnote{The Organisation for Economic Co-operation and
 Development (OECD) is an international organization that conducts
 research and develops policy recommendations and international
@@ -136,10 +134,7 @@ multiply by examining examples of multiplication.
 
 In contrast, a machine learning algorithm learns from training data by adjusting the parameters of a mathematical model to improve its performance on a particular task. Once trained, the model can apply what it has learned to new data. For example, an email spam filter can learn to distinguish legitimate messages from spam by analyzing examples of both.
 
-Most contemporary AI applications use some form of machine learning,
-although not all AI systems do. Earlier approaches to AI relied
-heavily on explicitly programmed rules, logical inference, and
-expert systems.
+Most contemporary AI applications use machine learning. Earlier approaches relied heavily on explicitly programmed rules, logical inference, and expert systems.
 
 \textbf{Deep learning} is a form of machine learning that uses artificial neural networks with multiple layers. These networks consist of interconnected computational units that process information, with adjustable connections that are modified during training. Deep learning is used in applications such as speech recognition, image classification, and many contemporary generative AI systems.
 
@@ -154,13 +149,11 @@ image-generation systems.
 \textbf{Large language models (LLMs)} are a class of machine learning
 models trained on enormous collections of text and other data to
 process and generate language. Most contemporary LLMs use a neural
-network architecture called the \emph{transformer}. During training,
-they learn statistical relationships among words, symbols, and
-other elements of language, represented as \emph{tokens}. A common
-training objective is to predict the next token in a sequence.
-This process enables LLMs to generate coherent text, answer
-questions, translate languages, summarize documents, and perform
-many other tasks.
+network architecture called the \emph{transformer} and process
+language as sequences of \emph{tokens}, representing words, parts
+of words, and other symbols. LLMs can generate coherent text,
+answer questions, translate languages, summarize documents,
+and perform many other tasks.
 
 LLMs are central to many generative AI applications, but they are
 not synonymous with generative AI. Models that generate images,
@@ -192,8 +185,7 @@ For example, Google's \textbf{BERT} \citep{Devlin2019BERT} is a pretrained langu
 serve as the starting point for specialized systems that classify
 emails as spam, identify whether a review is positive or negative,
 recognize names and places in text, or find answers in a supplied
-passage. Developers can adapt the same underlying model for these
-different tasks rather than train a new one from scratch. BERT
+passage. BERT
 illustrates a foundation model used mainly to analyze existing
 text, rather than to generate new passages.
 Google began incorporating BERT into its search engine in 2019 to improve its interpretation of search queries. Thus, many people encountered applications of transformer-based language models well before the emergence of ChatGPT \citep{Google2019BERTSearch}.
@@ -218,17 +210,8 @@ amount of computation used to train them rather than by capability.
 
 \subsection{Relationships Among AI Technologies}
 
-These terms describe different aspects of AI and should not be
-treated as interchangeable. Artificial intelligence is the
-broadest category, encompassing both rule-based systems and
-systems that learn from data. Machine learning is a subset of
-AI. \textbf{Deep learning} is a form of machine learning
-using multilayer artificial neural networks.
-
-Foundation models describe broadly adaptable models; generative AI
-is defined by what a system produces. These categories overlap but
-are not interchangeable. The figure summarizes the principal
-relationships for contemporary systems.
+Figure~\ref{fig:ai_relationships} summarizes the relationships among
+the principal AI technologies discussed above.
 
 
 \begin{figure}[htbp]
@@ -366,10 +349,23 @@ times; and speech recognition converts spoken language into
 text. Other examples include image recognition in smartphone
 photography, fraud detection in financial transactions,
 AI-assisted programming, image generation, and
-educational tutoring tools. These applications use different
-combinations of conventional algorithms, machine learning, and
-generative models.
+educational tutoring tools.
 
+\paragraph{Beyond Text}
+Generative AI systems also produce images, video, speech, and music.
+Some use diffusion or related methods, while others generate sequences
+of tokens representing images or audio. Multimodal systems increasingly
+combine these capabilities.
+
+These technologies raise particular questions in creative disciplines.
+Many are trained on large collections of existing images, recordings,
+and compositions, raising unresolved legal and ethical questions about
+consent, attribution, and compensation for their creators.
+Evaluating their outputs also requires different criteria. While factual
+claims and representations can be checked against evidence, the quality
+of a generated image or musical composition may depend on aesthetic
+judgment. Questions of originality, attribution, and disclosure of
+AI involvement are also important.
 \medskip
 
 \noindent
@@ -382,14 +378,12 @@ underlying contemporary language-based generative AI.
 
 \section{How Do AI Models Work?}\label{sec:how-models-work}
 
-Modern AI models learn statistical relationships from data.
-Unlike conventional computer programs, in which developers
-explicitly specify the rules governing a computation, machine
-learning systems adjust the parameters of mathematical models
-through a process called \emph{training}. The resulting models
-can apply the patterns they have learned to new inputs.
+Machine learning systems acquire statistical relationships from data by adjusting the parameters of mathematical models through a process called \emph{training}.
 
-For contemporary large language models, training commonly occurs in two broad stages: pretraining and post-training. Pretraining is the initial stage, in which a model develops general capabilities from large and diverse datasets. Post-training builds on this foundation, using additional training to refine the model's capabilities and behavior. Despite their names, these are not processes that occur before and after a separate training stage; both are forms of training.
+For large language models, training commonly occurs in two stages:
+pretraining and post-training (Sections~\ref{sec:pretraining}
+and~\ref{sec:post-training}). Despite their names, both are forms
+of training.
 
 Return to the history professor's question. How can a model
 produce a fluent account of the causes of the French
@@ -426,7 +420,7 @@ Importantly, minimizing prediction error on training data does not necessarily m
 \input{optimization_figure.tex}
 \FloatBarrier
 
-Optimization provides a general mechanism for training machine learning models, but what a model learns depends on the data and the objective used during training. Neural networks are one important class of models whose adjustable parameters can be optimized in this way.
+What a model learns depends on the data and the objective used during training.
 
 
 \paragraph{Computing Hardware}
@@ -455,14 +449,10 @@ A central feature of transformers is a mechanism called \textbf{attention}, whic
 
 Consider the word \emph{bank} in the sentences ``The professor deposited her paycheck at the \emph{bank}'' and ``The professor sat on the \emph{bank} of the river.'' The word has different meanings depending on its context. An attention mechanism allows the representation of \emph{bank} to incorporate information from other words, such as paycheck or river. The model calculates how strongly different tokens contribute to one another's representations, using relationships learned during training. This process helps the model distinguish different meanings and interpret relationships within a sentence.
 
-Attention also helps a model process more complex questions. In the history professor's question about the causes of the French Revolution, the model can incorporate relationships among the subject, the requested explanation, and any additional instructions. However, attention is a computational mechanism for processing context, not a means of consulting historical evidence.
-
-
-
 
 \subsection{Pretraining}\label{sec:pretraining}
 
-Training a large language model typically begins with exposure to enormous collections of text and other data, including books, websites, articles, and computer code. This initial stage, known as \textbf{pretraining}, allows the model to acquire broad capabilities that can subsequently be refined through additional training.
+Training a large language model typically begins with exposure to enormous collections of text and other data, including books, websites, articles, and computer code. This initial stage is known as \textbf{pretraining}.
 
 Text is divided into smaller units called \textbf{tokens},
 which may correspond to words, parts of words, punctuation,
@@ -481,7 +471,7 @@ a high probability to the token corresponding to
 its predictions with the actual training data and adjusts
 its parameters to reduce prediction errors.
 
-Because pretraining rewards accurate prediction of the training data rather than factual correctness, models may also learn inaccurate information, biases, and contradictions present in those data. Exposure to false information does not necessarily cause a model to reproduce it, but repeated or systematically misleading information can influence its predictions. The quality and composition of training data are therefore important determinants of a model's reliability.
+Because pretraining rewards accurate prediction of the training data rather than factual correctness, models may also learn inaccurate information, biases, and contradictions present in those data. The influence of misleading information depends partly on its frequency and distribution in the training data.
 
 Although predicting the next token in a short sentence is a simple example, training on enormous and diverse datasets can lead models to learn complex relationships involving language, factual associations, mathematical structures, and other patterns.
 
@@ -501,13 +491,9 @@ A language model may encounter published descriptions of air-quality
 trends during pretraining, but this is not equivalent to downloading
 monitoring observations and checking how the trend was calculated.
 
-A rough analogy is a scholar becoming familiar with a subject
-through extensive reading. The comparison helps explain why
-broad exposure can support many tasks, but it should not be
-taken to imply that a language model reads, understands, or
-assesses evidence in the same way a person does.
+Pretraining is loosely analogous to a scholar becoming familiar with a subject through extensive reading.
 
-The comparison also breaks down in terms of \emph{sample
+One striking difference is \emph{sample
 efficiency}---how much data is required to learn. Frontier LLMs
 are pretrained on trillions of tokens, an amount of text that
 could take a person more than a hundred thousand years to read.
@@ -526,7 +512,7 @@ These differences complicate direct comparisons of human and
 machine learning efficiency.
 
 
-\subsection{Post-training}
+\subsection{Post-training}\label{sec:post-training}
 
 Pretraining produces a model with broad capabilities,
 but it does not necessarily produce one that responds
@@ -546,27 +532,16 @@ human preferences among alternative responses guide further
 training \citep{Ouyang2022}. They may also come from automated
 checks, such as whether a mathematical answer is correct or
 computer code passes its tests (Section~\ref{sec:progress}).
-These methods can shape how an assistant answers the history
-professor or communicates uncertainty; they do not supply
-independently checked sources.
 
-These methods can make models more useful, improve their
-ability to follow instructions, and reduce some undesirable
-responses. More broadly, efforts to make a model's behavior
-match the intentions and values of the people who develop
-and use it are often described as \emph{alignment}.
-However, post-training does not guarantee that a model's
-answers will be accurate, unbiased, or appropriate for
-every application.
+
+More broadly, efforts to make a model's behavior match the intentions and values of the people who develop and use it are often described as \emph{alignment}.
 
 Post-training is somewhat analogous to teaching a student
 how to respond to an assignment rather than merely exposing
 the student to more reading. A model that has encountered
 historical writing during pretraining may learn through
 post-training to answer a direct question, organize an
-explanation, or acknowledge uncertainty. The analogy has
-limits: these procedures shape model behavior, not a human
-student's reflective judgment.
+explanation, or acknowledge uncertainty.
 
 \subsection{Inference: Generating a Response}\label{sec:inference}
 
@@ -585,10 +560,9 @@ Thus, when the professor asks about the French Revolution,
 the model generates an explanation in response to that
 particular prompt. If asked instead to compare Marxist and
 revisionist interpretations, it may generate a different
-account. Such variation can be useful for exploring
-perspectives, but the generated text is not, by itself,
-evidence that the model has examined the relevant historical
-sources.
+account. Such variation can be useful for exploring perspectives,
+but it does not establish that the model has examined the
+relevant historical sources.
 
 The selection procedure may incorporate randomness,
 meaning that the same prompt can produce different
@@ -602,12 +576,7 @@ other settings can also influence the output.
 Importantly, the model is not ordinarily searching its
 training data for a previously written answer. Instead,
 it generates a response using statistical relationships
-encoded in its parameters. This does not mean that training
-text can never reappear. Models can memorize portions of their
-training data and sometimes reproduce passages nearly verbatim,
-especially when those passages occurred repeatedly. Generated
-text can therefore resemble an existing source more closely
-than a user realizes \citep{Carlini2023Memorization}.
+encoded in its parameters. Models can also memorize portions of their training data and reproduce passages nearly verbatim, especially when those passages occurred repeatedly \citep{Carlini2023Memorization}.
 
 Nor does a normal interaction with a model necessarily
 change those parameters. Information provided during a
@@ -623,18 +592,16 @@ parameters alone. When an application retrieves relevant
 information and supplies it to a generative model to help
 produce a response, this approach is called
 \textbf{retrieval-augmented generation (RAG)}
-\citep{Lewis2020RAG}. RAG can provide information not encoded
-in the model's parameters, but neither the retrieved material
-nor the model's interpretation of it is automatically reliable.
+\citep{Lewis2020RAG}. RAG can provide information not encoded in the model's
+parameters, but retrieving information does not establish
+its reliability.
 Executing code or taking other actions with external tools
 is not, by itself, RAG.
 
-For example, an assistant given excerpts from primary
-sources could use those excerpts when discussing the
-French Revolution. This is different from relying only
-on patterns learned during training, although the
-professor must still check that the assistant represents
-the supplied sources accurately.
+For example, an assistant discussing the French Revolution
+can draw on supplied excerpts from primary sources as well
+as patterns learned during training. The professor must still
+evaluate how accurately the assistant represents those sources.
 
 \paragraph{Reasoning Models}
 Some contemporary language models devote additional computation
@@ -643,34 +610,26 @@ producing a final answer. These \emph{reasoning models} may
 generate intermediate steps, compare approaches, or check
 provisional results. This can substantially improve performance
 on some mathematical, programming, and multistep tasks
-\citep{StanfordHAI2025Index}. Nevertheless, reasoning models
-still make mistakes. Moreover, reasoning text displayed to a
-user is not necessarily a faithful account of the processes
-that led to the answer, and it does not substitute for
-independent verification \citep{LewisLim2025CoT}.
+\citep{StanfordHAI2025Index}. Reasoning text displayed to a user is not necessarily a faithful account of the processes that led to the answer \citep{LewisLim2025CoT}.
 
-This distinction between training, inference, and
-external tools helps explain both the flexibility of
-contemporary AI systems and their limitations.
 
 \section{AI Models, Applications, and Agents}
 \subsection{Models and Applications}
-It is important to distinguish an AI model from an application that uses the model. ChatGPT, Claude, and Gemini are applications;
+ChatGPT, Claude, and Gemini are applications;
 each provides access to models developed by its company, such as OpenAI's GPT family (Claude and Gemini also name the underlying model families, which adds to the confusion).
 Developers typically offer several model families, generations, and variants, which differ in capability, speed, cost, and performance on particular tasks.
 
-Applications differ in how they provide access to these models, and these arrangements change frequently. Some allow users to select particular models, while others select models automatically or offer settings that change how a model operates. For example, users may be able to adjust the amount of computation devoted to reasoning without selecting a different underlying model. The available models and settings may also depend on subscription plans, institutional arrangements, or usage limits. As a result, the same application may give different answers depending on which model or setting is in use.
+Applications may allow users to select models, select them automatically, or offer settings that change how a model operates. For example, users may be able to adjust the amount of computation devoted to reasoning without selecting a different underlying model. The available models and settings may also depend on subscription plans, institutional arrangements, or usage limits. As a result, the same application may give different answers depending on which model or setting is in use.
 
 
-An AI application may also provide capabilities beyond those of its underlying model. For example, ChatGPT can incorporate web searches, data analysis tools, and access to external information. Different applications may use the same underlying model while offering substantially different functionality.
+An AI application may also provide capabilities beyond those of its underlying model, such as the web search and software tools described in Section~\ref{sec:inference}. Different applications may use the same underlying model while offering substantially different functionality.
 
-An application's capabilities are not necessarily identical to those of its underlying model. Applications may impose additional instructions, restrictions, or safeguards that influence how a model responds. Some of these controls are incorporated into the model through post-training, while others operate through separate components of the application. Consequently, a model may be capable of performing a task but be prevented or discouraged from doing so through the application.
+Applications can also impose instructions, restrictions, and safeguards that influence how a model responds. Some of these controls are incorporated into the model through post-training, while others operate through separate components of the application. Consequently, a model may be capable of performing a task but be prevented or discouraged from doing so through the application.
 
-An application may also store prompts and conversations. Although an
-interaction ordinarily does not update a model's parameters during
-inference, stored conversations may later be used in a separate training
-process, depending on the provider's policies, account settings, and
-institutional agreements. These are distinct technical processes.
+An application may also store prompts and conversations. Stored
+conversations may later be used in a separate training process,
+depending on the provider's policies, account settings, and
+institutional agreements.
 
 \paragraph{Memory Features: The Model That Keeps Notes} Some AI applications offer ``memory'' features that appear to remember a user across conversations. An analogy is Leonard Shelby, the protagonist of Christopher Nolan’s film \emph{Memento} (2000). Leonard retains memories from before his injury but cannot form new lasting memories. He compensates by keeping photographs, written notes, and tattoos that allow him to recover information he would otherwise forget. His condition resembles that of the well-known neurological patient H.M., whose inability to form new long-term memories following brain surgery in 1953 helped establish our understanding of human memory \citep{Scoville1957}.
 
@@ -691,7 +650,7 @@ switch models mid-conversation, or collaborate with colleagues and students in s
 Some AI developers make the trained parameters, or weights, of their models available for others to download and use. These are called \textbf{open-weight models}. Examples include OpenAI's gpt-oss models, Amazon's Ergo, and models distributed by other developers through repositories such as Hugging Face. Open-weight models can often be run on independently managed computing infrastructure and adapted for specialized applications. However, making model weights available does not necessarily mean that the training data, training procedures, or all supporting software are publicly available. The distinction between open-weight and open-source models depends on what components are disclosed and the terms under which they may be used \citep{OpenAI2025GPTOSS,Amazon2026Ergo}.
 
 
-\paragraph{AI Sovereignty} refers to the ability of a country or organization to exercise control over the AI technologies it depends upon, including models, computing infrastructure, data, and their operation. Open-weight models can contribute to AI sovereignty by allowing organizations to operate models independently of their original developers. However, sovereignty also depends on access to computing resources, technical expertise, and other infrastructure. The term does not necessarily imply complete technological self-sufficiency \citep{Brookings2026Sovereignty}.
+\paragraph{AI Sovereignty} refers to the ability of a country or organization to exercise control over the AI technologies it depends upon, including models, computing infrastructure, data, and their operation. Open-weight models can contribute to AI sovereignty by allowing organizations to operate models independently of their original developers. However, sovereignty also depends on access to computing resources, technical expertise, and other infrastructure. AI sovereignty is compatible with technological interdependence \citep{Brookings2026Sovereignty}.
 
 
 \subsection{AI Agents}
@@ -720,9 +679,7 @@ and adjust its approach based on intermediate results
 \citep{Anthropic2024Agents}.
 
 \paragraph{AI Agent Harnesses}
-Just as conventional AI applications wrap a model in instructions,
-safeguards, and tools, an LLM-based agent rarely runs on its own;
-it operates inside an \textbf{agent harness} (sometimes called
+An LLM-based agent operates inside an \textbf{agent harness} (sometimes called
 \emph{agent scaffolding})---the surrounding software layer that turns
 a model into a functioning agent.
 The harness runs the control loop that repeatedly feeds observations back to the model, exposes external tools (such as web browsers, code interpreters, or file systems), manages context and memory across long multistep tasks, enforces permission boundaries, and handles errors or retries \citep{Anthropic2025Harnesses}.
@@ -733,16 +690,10 @@ For example, in a multistep research workflow---such as retrieving EPA ozone rec
 As of December 2026, AI agents are available in applications that faculty, students, and staff may encounter. For example, ChatGPT Work can research information, navigate websites, use connected applications, and complete multistep tasks \citep{OpenAI2026Work}.
 Anthropic's Claude can work with files and tools across applications; these agent capabilities were introduced in 2026 as Claude Cowork and merged into the main Claude application in September 2026
 \citep{Anthropic2026Cowork}.
-Agents built using Microsoft's Copilot Studio can retrieve organizational information and use connected tools to perform business tasks \citep{Microsoft2026CopilotStudio}. Product names, capabilities, and availability may change.
+Agents built using Microsoft's Copilot Studio can retrieve organizational information and use connected tools to perform business tasks \citep{Microsoft2026CopilotStudio}.
 
-What distinguishes these systems from conventional chatbots is their ability to take actions and use the results to determine subsequent steps. For example, an agent asked to investigate a research question might locate relevant datasets, download observations, execute analysis software, examine the results, and revise its approach when it encounters problems. The agent performs a sequence of related actions rather than merely describing how a person could perform them.
 
-AI agents vary considerably in their degree of autonomy.
-Some require human approval before each consequential action,
-while others may execute extended sequences of actions
-without intervention. The degree of autonomy is determined
-by the design of the system, its permissions, and the
-constraints imposed by its developers and users.
+An agent's autonomy depends on its design, permissions, and constraints. Some require human approval before each consequential action; others execute extended sequences of actions without intervention.
 
 \FloatBarrier
 \section{How AI Capabilities Are Advancing}\label{sec:progress}
@@ -756,24 +707,36 @@ Improvements in AI capability have come from three broad sources: the design of 
 \textit{Computation.} The computation used to train frontier models has grown roughly four- to fivefold per year over the past decade \citep{Sevilla2024ComputeTrends}. This growth depends on the specialized hardware and manufacturing capacity described in Section~\ref{sec:optimization}. More recently, reasoning models have shown that additional computation used during inference can also improve performance on some tasks (Section~\ref{sec:inference}).
 
 \textit{Data.} Pretraining datasets have grown to tens of trillions of tokens. However, the supply of high-quality, publicly available human-written text is finite, and some analyses project that frontier training could exhaust it within the next several years \citep{Villalobos2024Data}.
-As noted in Section~\ref{sec:pretraining}, frontier language models are trained on vastly more linguistic data than children encounter while acquiring language, although the comparison is not direct.
+
 \paragraph{Scaling}
 
 Researchers have found that a language model's prediction error tends to decrease in a predictable way as model size, training data, and computation increase. These empirical relationships are called scaling laws \citep{Kaplan2020Scaling}. Later work showed that for a fixed computational budget, model size and training data should be increased together; many earlier models had been trained on too little data for their size \citep{Hoffmann2022Chinchilla}.
 
-Scaling laws have three important limitations. First, they describe prediction error, not specific capabilities. Particular abilities may improve gradually, abruptly, or hardly at all as models grow. Second, the relationships are power laws:
-each fixed fractional reduction in prediction error requires a multiplicative increase in resources. Continued progress through scaling alone therefore requires rapidly growing investment in chips, data centers, and energy. Third, scaling laws are empirical regularities observed so far. They are not guarantees about future performance.
+Scaling laws describe prediction error, not specific capabilities. Particular abilities may improve gradually, abruptly, or hardly at all as models grow. These relationships are power laws:
+each fixed fractional reduction in prediction error requires a multiplicative increase in resources. Continued progress through scaling alone therefore requires rapidly growing investment in chips, data centers, and energy.
 
 \paragraph{Synthetic and Simulated Data}
 
 As high-quality human-written data becomes scarcer, developers increasingly train models on \emph{synthetic data}: data that are generated rather than collected from the world. Synthetic data may come from rule-based simulations, such as games, physics simulations, or virtual environments for robotics, or from AI models themselves, which can produce practice problems, worked solutions, or example dialogues.
 
-Generated data are most useful when correctness can be checked automatically.
-Consider two simplified examples. A generative AI system could produce thousands of multiplication problems and their answers. Because the answers can be checked using ordinary arithmetic, incorrect examples can be discarded, leaving useful training data. The same system could generate thousands of musical compositions, but there is no comparably straightforward test of whether they sound good. Without an independent measure of musical quality, such as evaluations by human listeners, generating more music would not necessarily provide better training data.
+Generated data are most useful when correctness can be checked
+automatically. A generative AI system could produce thousands of
+multiplication problems, discard any with wrong answers, and keep
+the rest as training data. Similar checks are available for games,
+which have winners; formal mathematical proofs, which can be verified;
+and computer code, which can be tested. Related approaches allow AI
+systems to learn from the results of their own attempts. AlphaGo Zero
+learned to play Go at a superhuman level entirely through self-play,
+without human game records \citep{Silver2017AlphaGoZero}.
+Reinforcement learning on problems with verifiable answers has
+contributed substantially to recent gains in mathematical and
+programming performance \citep{Guo2025DeepSeekR1}.
 
-Similarly, a game has a winner, a mathematical proof can be verified, and computer code can be tested. In such domains, a system can generate many attempts, keep those that succeed, and learn from the results. AlphaGo Zero learned to play Go at a superhuman level entirely through self-play, without human game records \citep{Silver2017AlphaGoZero}. Reinforcement learning on problems with verifiable answers has contributed substantially to recent gains in mathematical and programming performance \citep{Guo2025DeepSeekR1}.
-
-Generated data are much less useful where no reliable automatic check exists. Examples include the quality of a historical interpretation, the appropriateness of a lesson plan for particular students, or ethical judgment. Simulations are also limited by their fidelity. A model trained on simulated data cannot learn physical effects the simulation omits, and robots trained in simulation often perform worse in the real world. Generated data also have a more fundamental limit. A physics simulation can yield genuinely new predictions from established laws, and AI systems can help discover new mathematical results. But generated results do not by themselves establish new facts about the physical world; those require observation or experiment. Finally, training models repeatedly on their own unfiltered outputs can degrade performance, a phenomenon called model collapse \citep{Shumailov2024Collapse}.
+Where no reliable automatic check exists---as with the quality of
+a musical composition or historical interpretation, the
+appropriateness of a lesson plan, or an ethical judgment---generating
+more examples does not necessarily produce better training data.
+Simulations are also limited by their fidelity. A model trained on simulated data cannot learn physical effects the simulation omits, and robots trained in simulation often perform worse in the real world. Generated data also have a more fundamental limit. A physics simulation can yield genuinely new predictions from established laws, and AI systems can help discover new mathematical results. But generated results do not by themselves establish new facts about the physical world; those require observation or experiment. Finally, training models repeatedly on their own unfiltered outputs can degrade performance, a phenomenon called model collapse \citep{Shumailov2024Collapse}.
 
 \subsection{Uneven Progress: The Jagged Frontier}
 
@@ -791,7 +754,9 @@ As shown in Table~\ref{tab:osworld}, when the benchmark was introduced in April 
 By late 2025, about a year and a half later, a leading agent reached 66.3\% \citep{StanfordHAI2026Index}.
 During 2026, leading agents surpassed the human baseline on OSWorld-Verified, a corrected version of the task set \citep{XLANG2026OSWorldVerified},
 and a harder successor, OSWorld 2.0, was released, on which scores are much lower \citep{Yuan2026OSWorld2}.
-This sequence is common: a benchmark is introduced, leading systems approach its ceiling, and a more demanding benchmark replaces it. Exceeding a human baseline on a benchmark does not establish the reliability needed for unsupervised high-stakes work.
+This sequence is common: a benchmark is introduced, leading systems approach its ceiling, and a more demanding benchmark replaces it.
+Exceeding a human baseline on a benchmark does not establish
+the reliability needed for unsupervised high-stakes work.
 
 \begin{table}[!htbp]
 \centering
@@ -854,19 +819,11 @@ March 2023 to about two hours for o3 in April 2025,
 and approximately twelve hours for Claude Opus 4.6
 in February 2026.
 
-These results demonstrate substantial improvements in
-AI agents' ability to complete increasingly demanding
-tasks. However, the benchmark primarily evaluates
-well-defined technical problems, and the results should
-not be interpreted as demonstrating equivalent capabilities
-across other disciplines or in less structured real-world
-work. Moreover, a 50\% probability of success is insufficient
-for many applications requiring high reliability.
-The estimates also have substantial statistical uncertainty, particularly for the most capable models, and should not be treated as precise measurements.
+The benchmark demonstrates rapid progress on well-defined technical problems. A 50\% success rate remains inadequate for many applications, and the estimated time horizons have substantial statistical uncertainty, particularly for the most capable models.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth, 
+\includegraphics[width=\textwidth,
 alt={Scatter plot showing increasing AI agent task-completion time horizons from 2023 to 2026, with substantial uncertainty in the most capable models.}]{images/metr_time_horizons.pdf}
 \caption{Estimated 50\% task-completion time horizons for
 AI models released between 2023 and 2026.
@@ -886,7 +843,7 @@ Source: METR \citep{METR2026TimeHorizons}.}
 \subsection{AI in Scientific Research}
 
 AI systems have demonstrated capabilities that extend well beyond generating text and images. In mathematics, a 2026 OpenAI reasoning model disproved a longstanding conjecture in discrete geometry; mathematicians subsequently examined the result \citep{OpenAI2026Geometry}.
-In biology, the specialized AI system \href{https://alphafold.com/}{AlphaFold} has substantially advanced protein structure prediction \citep{Jumper2021AlphaFold}, and its public database now contains predicted structures for more than 200 million protein sequences \citep{Varadi2024AlphaFoldDB}. AlphaFold 3 extends these capabilities to molecular complexes involving proteins, nucleic acids, and other molecules \citep{Abramson2024AlphaFold3}. These achievements illustrate how AI can contribute to scientific discovery, although the methods, degree of human involvement, and requirements for independent verification differ substantially among applications. Predicted molecular structures may still require experimental validation.
+In biology, the specialized AI system \href{https://alphafold.com/}{AlphaFold} has substantially advanced protein structure prediction \citep{Jumper2021AlphaFold}, and its public database now contains predicted structures for more than 200 million protein sequences \citep{Varadi2024AlphaFoldDB}. AlphaFold 3 extends these capabilities to molecular complexes involving proteins, nucleic acids, and other molecules \citep{Abramson2024AlphaFold3}. Predicted molecular structures may still require experimental validation.
 
 In November 2026, Levent Alpöge, a mathematician at Anthropic,
 announced that, working with Claude, he had found a proof of the
@@ -909,11 +866,11 @@ could be checked independently.
 Continued advances could enable AI systems to contribute increasingly to scientific research, software development, and the design of new AI systems. AI is already being used to assist AI research and development \citep{Anthropic2026RSI}.
 
 \paragraph{Recursive Self-Improvement (RSI)}
-Recursive self-improvement refers to a process in which improvements to an AI system increase its ability to make further improvements. Such processes can be considered along a spectrum, from limited feedback loops in which AI assists in improving components of its own operation, to more autonomous systems capable of repeatedly improving their own capabilities. Some bounded forms of iterative improvement have been demonstrated, but sustained, broadly autonomous recursive self-improvement remains an open possibility. Its feasibility and potential rate are uncertain \citep{StanfordHAIRSI,Anthropic2026RSI}.
+Recursive self-improvement refers to a process in which improvements to an AI system increase its ability to make further improvements. Such processes can be considered along a spectrum, from limited feedback loops in which AI assists in improving components of its own operation, to more autonomous systems capable of repeatedly improving their own capabilities. Some bounded forms of iterative improvement have been demonstrated, but sustained, broadly autonomous recursive self-improvement remains an open possibility. The feasibility and potential rate of such improvement remain uncertain \citep{StanfordHAIRSI,Anthropic2026RSI}.
 
 \paragraph{Artificial General Intelligence (AGI)} is a term commonly used to describe AI systems capable of performing a broad range of intellectual tasks at a level comparable to, or exceeding, human capabilities. There is no universally accepted definition of AGI, and consequently no universally agreed criterion for determining when it has been achieved \citep{StanfordHAIAGI}.
 
-AGI describes a proposed breadth of capabilities, whereas RSI describes a possible process of improvement. Both concepts feature prominently in discussions of AI's future, but predictions about their development and consequences remain uncertain.
+AGI describes a proposed breadth of capabilities, whereas RSI describes a possible process of improvement.
 
 \paragraph{Competing Perspectives on AI's Future}
 Disagreement about these possibilities is often described with
@@ -922,9 +879,8 @@ development, emphasizing its potential benefits, while those who
 emphasize catastrophic or existential risks are sometimes called
 \emph{doomers}, an often pejorative term. Other critics question
 whether projected capabilities are realistic or focus on existing
-harms rather than hypothetical future ones. These perspectives
-are not mutually exclusive, and the debate cannot be reduced to
-supporters versus opponents of AI.
+harms rather than hypothetical future ones. These perspectives are not mutually exclusive, and the debate
+cannot be reduced to supporters versus opponents of AI.
 
 \section{Limitations and Critical Evaluation}\label{sec:limitations}
 
@@ -932,9 +888,7 @@ The capabilities of an AI system should not be confused
 with its reliability. A model may be capable of producing
 a sophisticated historical interpretation, scientific
 analysis, or business forecast without consistently
-producing correct results. Moreover, performance on
-one task does not necessarily predict performance on
-another.
+producing correct results.
 
 This distinction applies beyond the two recurring examples.
 An education professor evaluating a lesson-plan suggestion must check
@@ -944,9 +898,6 @@ inspect its assumptions and sources, even if the arithmetic is correct.
 
 \subsection{Why AI Systems Can Produce Incorrect or Incomplete Results}
 
-AI-generated information can be incorrect or misleading for
-several reasons, including hallucinations, biases in training
-data, and limitations on the information available to a model.
 
 \paragraph{Hallucinations}
 A model learns to produce plausible continuations, but plausibility
@@ -956,10 +907,7 @@ corresponding to a real article. The history professor might
 receive a convincing quotation attributed to Robespierre that
 cannot be found in an authentic source. These are examples of
 \emph{hallucinations}: generated claims that appear credible but
-are incorrect or fabricated. The generation process by itself
-does not check each claim against evidence. Verification tools
-and retrieved sources may help, but their results also require
-scrutiny \citep{Ji2023Hallucination,NIST2024GenAI}.
+are incorrect or fabricated. Text generation alone does not verify claims against evidence \citep{Ji2023Hallucination,NIST2024GenAI}.
 
 \paragraph{Training Bias}
 AI models learn from datasets that may contain
@@ -971,34 +919,24 @@ even when individual statements appear plausible
 \citep{Bender2021Parrots,NIST2024GenAI}.
 
 \paragraph{Temporal Knowledge Limitations}
-A \textbf{training cutoff} describes the most recent information
-included in a particular stage of model training. A model may therefore
-lack current information unless additional training or tools supply it.
-For the ozone question, current EPA measurements must be obtained and
-examined rather than assumed to be encoded in the model's parameters.
-The same issue arises when an education professor asks about a recently
-revised curriculum standard or a business professor investigates the
-latest financial filings.
-
-This is often discussed in terms of a model's
-\emph{knowledge cutoff}. Access to current information
-through search tools or external databases can mitigate
-this limitation, but the retrieved information and its
-interpretation must still be evaluated.
+A model's \textbf{training cutoff} (often called its \emph{knowledge
+cutoff}) is the most recent information included in its training.
+Search tools and external databases can supply more recent information,
+but the retrieved information and its interpretation still require
+evaluation. For the ozone question, current EPA measurements must be
+obtained and examined rather than assumed to be encoded in the
+model's parameters.
 
 \paragraph{Context Windows}
-The \textbf{context window} is the limited amount of information
-that a model can process in a given interaction, including instructions,
-conversation history, and supplied excerpts. A lengthy document may
-exceed the available window, and a model can overlook relevant details
-even when they fit. An application may compensate by selecting or
-retrieving portions of a document rather than supplying all of it at once.
+A lengthy document may exceed a model's context window, and the model
+may overlook relevant details even when they fit. An application may
+compensate by selecting or retrieving portions of a document rather
+than supplying all of it at once.
 
 \subsection{Reliability and Human Oversight}
 
 \paragraph{Interpretability}
-It is natural to assume that an AI system's reasoning can be
-inspected to determine why it produced a particular answer.
+
 Although the computations performed by a neural network can be
 examined, reconstructing a complete, human-understandable
 explanation for a particular output is generally not possible
@@ -1008,9 +946,7 @@ of the pathways connecting them, but such analyses remain
 partial \citep{Lindsey2025Biology}. As noted in
 Section~\ref{sec:inference}, explanations or reasoning text that
 a model provides are themselves generated outputs, not direct
-records of its internal computation. Regardless of
-interpretability, the reliability of AI outputs must be
-established by checking claims, sources, and calculations
+records of its internal computation. Interpretability complements rather than replaces verification of claims, sources, and calculations
 \citep{NIST2023AIRMF}.
 
 The distinction between generating information and taking
@@ -1034,26 +970,15 @@ the information and actions available to an agent and to require
 human approval for consequential steps
 \citep{Greshake2023Injection,NIST2024GenAI}.
 
-Consequently, effective use of AI agents requires
-consideration of the actions they are authorized to
-perform, the information they can access, and the
-circumstances under which human approval should be required.
 
-These distinctions are especially important when AI
-systems are used for consequential tasks. The degree
-of human oversight required depends on the nature of
-the task, the system's demonstrated reliability, and
-the consequences of an error \citep{NIST2024GenAI}.
+The degree of human oversight should reflect the task, the system's demonstrated reliability, and the consequences of an error \citep{NIST2024GenAI}.
 
-\paragraph{Responsible AI} is a broad term for approaches intended to ensure that AI systems are developed, deployed, and used in ways that are reliable, safe, accountable, and consistent with applicable ethical and legal principles. Common considerations include transparency, privacy, fairness, security, and human oversight. Different organizations and frameworks may emphasize these considerations differently \citep{NIST2023AIRMF}.
+\paragraph{Responsible AI} is a broad term for approaches intended to ensure that AI systems are developed, deployed, and used in ways that are reliable, safe, accountable, and consistent with applicable ethical and legal principles. Common considerations include transparency, privacy, fairness, security, and human oversight \citep{NIST2023AIRMF}.
 
 
 \subsection{Practical Verification of AI Outputs}
 
-Reliance on AI does not excuse errors. Faculty, staff,
-and students remain responsible for the accuracy of
-information they use or present, regardless of whether
-AI tools assisted in producing it.
+Faculty, staff, and students remain responsible for the accuracy of information they use or present, including AI-assisted work.
 
 Different limitations call for different verification practices.
 Check factual claims, quotations, and scholarly references
@@ -1075,15 +1000,13 @@ checking its claims against the cited sources.
 
 Without access to external sources, the history professor's
 assistant may generate its explanation of the French Revolution
-from patterns learned during training. It need not have consulted
-historical documents, so quotations, citations, and factual
-claims still require checking.
+from patterns learned during training. Quotations, citations, and factual claims require checking against historical sources.
 The ozone assistant may instead
 retrieve actual EPA monitoring data and perform calculations
 with external tools. Even then, choosing an appropriate measure of ozone and accounting for detector types and calibration, sampling frequency and data averaging, seasonal variation, and changes in monitoring coverage require informed scientific judgment. The result should be a traceable analysis based on identifiable observations, documented methods, and reproducible calculations.
-In either case, the crucial question is not simply whether
-the response sounds convincing, but what information and methods
-the system actually used and how its conclusions can be checked.
+In both cases, what matters is not how convincing the response sounds,
+but whether the information and methods underlying it can be identified
+and its conclusions checked.
 
 \section{Further Reading and Resources}
 
