@@ -156,7 +156,7 @@ answer questions, translate languages, summarize documents,
 and perform many other tasks.
 
 LLMs are central to many generative AI applications, but they are not synonymous with generative AI.
-Models that generate images, audio, or video may use different architectures.
+Models that generate images, audio, or video may use different architectures and generative modeling approaches.
 Many image generators, for example, use diffusion: they learn to generate images by progressively removing noise from an initially random pattern \citep{Ho2020Diffusion}.
 Increasingly, however, these capabilities are combined in \emph{multimodal models}.
 A \emph{modality} is a type of information, such as text, images, audio, or video; a multimodal model can accept or produce more than one \citep{Bommasani2021}.
@@ -174,7 +174,7 @@ may involve additional training (\emph{fine-tuning}), providing
 task-specific instructions, or supplying relevant information
 at the time the model is used. Large language models are an
 important category of foundation models, but foundation
-models can also process images, audio, video, and other forms
+models can also work with other modalities, such as images, audio, and video and other forms
 of data \citep{Bommasani2021}.
 
 For example, Google's \textbf{BERT} \citep{Devlin2019BERT} is a pretrained language model that can
@@ -430,7 +430,7 @@ Nvidia is the leading supplier of GPUs used for advanced AI computing. Although 
 \citep{OECD2025AIInfrastructure}.
 
 
-\subsection{Neural Networks and Transformers}
+\subsection{Neural Networks and Model Architectures}
 
 Many contemporary AI models use artificial neural networks, computational systems consisting of interconnected layers of mathematical operations. Each connection carries a numerical weight. A node multiplies each incoming value by its weight, adds the results, and passes the total on, often after applying a simple mathematical rule. Training consists of adjusting these weights to reduce prediction errors.
 A small network may have a few dozen weights; the largest language models have hundreds of billions or more.
@@ -439,12 +439,16 @@ A small network may have a few dozen weights; the largest language models have h
 %\input{neural_network_figure.tex}
 %\FloatBarrier
 
-
+\paragraph{Transformers}
 Most contemporary large language models use a neural-network architecture called the \textbf{transformer}, introduced by Vaswani and colleagues in 2017 \citep{Vaswani2017}.
 A central feature of transformers is a mechanism called \textbf{attention}, which allows the model to combine information from different parts of an input sequence when processing each token.
 
 Consider the word \emph{bank} in the sentences ``The professor deposited her paycheck at the \emph{bank}'' and ``The professor sat on the \emph{bank} of the river.'' The word has different meanings depending on its context. An attention mechanism allows the representation of \emph{bank} to incorporate information from other words, such as paycheck or river. The model calculates how strongly different tokens contribute to one another's representations, using relationships learned during training. This process helps the model distinguish different meanings and interpret relationships within a sentence.
 
+\paragraph{Other Architectures} Transformers are not the only neural-network design in use.
+%Earlier language models commonly used \emph{recurrent neural networks} (RNNs), which process sequences one element at a time;
+%transformers can process sequence positions in parallel during training, making efficient use of GPUs (Section 2.1).
+\emph{Convolutional neural networks} (CNNs), which detect local patterns such as edges and textures, remain widely used in image analysis, including medical imaging. \emph{Graph neural networks} (GNNs) operate on networks of connected elements, such as atoms in a molecule or points on a global weather grid, and underlie some AI weather-forecasting systems \citep{Lam2023GraphCast}. \emph{State space models} (SSMs) offer computational advantages when processing long sequences and are used in some contemporary language models, including models that combine SSMs with transformers \citep{GuDao2024Mamba,Lenz2025Jamba}. Many language models also incorporate a technique called \emph{mixture of experts} (MoE), in which only selected subnetworks, called experts, are activated for each token. This allows models to have more parameters without proportionately increasing the computation required to process each token \citep{Fedus2022Switch}. Diffusion, described in Section 1, is a generative modeling approach rather than a particular neural-network architecture; diffusion models can themselves incorporate transformers \citep{PeeblesXie2023DiT}.  These approaches can be combined within a single model.
 
 \subsection{Pretraining}\label{sec:pretraining}
 
