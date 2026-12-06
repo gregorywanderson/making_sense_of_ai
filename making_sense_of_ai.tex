@@ -155,19 +155,15 @@ of words, and other symbols. LLMs can generate coherent text,
 answer questions, translate languages, summarize documents,
 and perform many other tasks.
 
-LLMs are central to many generative AI applications, but they are
-not synonymous with generative AI. Models that generate images,
-audio, or video may use different architectures, although
-increasingly these capabilities are combined in \emph{multimodal
-models} that can process or generate several kinds of information
-\citep{Bommasani2021}.
-In some multimodal models, images are divided into patches and represented
-numerically, much as text is represented by tokens. Other generative
-systems, including many image generators, use \emph{diffusion}: they learn
-to generate images by progressively removing noise from an initially
-random pattern \citep{Ho2020Diffusion}.
+LLMs are central to many generative AI applications, but they are not synonymous with generative AI.
+Models that generate images, audio, or video may use different architectures.
+Many image generators, for example, use diffusion: they learn to generate images by progressively removing noise from an initially random pattern \citep{Ho2020Diffusion}.
+Increasingly, however, these capabilities are combined in \emph{multimodal models}.
+A \emph{modality} is a type of information, such as text, images, audio, or video; a multimodal model can accept or produce more than one \citep{Bommasani2021}.
+A user might upload a photograph of a graph and ask the model to describe the trend it shows, or discuss the graph with it in a spoken conversation.
+To process images, some multimodal models divide them into small patches and represent them numerically, much as text is represented by tokens.
 
-\textbf{Small language models (SLMs)} are language models with relatively few parameters compared with the largest LLMs. They generally require less computing power and memory, making them suitable for specialized applications and deployment on personal computers or mobile devices. Although they may have more limited general capabilities, SLMs can perform competitively with larger models on particular tasks.
+\textbf{Small language models (SLMs)} are language models with relatively few parameters compared with the largest LLMs, although there is no universally accepted threshold separating the two. SLMs generally require less computing power and memory, making them suitable for specialized applications and deployment on personal computers or mobile devices. Notable examples include smaller models in Microsoft's Phi, Google's Gemma, and Meta's Llama families, some with as few as one billion parameters. Apple introduced a model of approximately three billion parameters in 2024 to support Apple Intelligence features running directly on its devices \citep{Apple2024AFM}. Although SLMs may have more limited general capabilities, they can perform competitively with larger models on particular tasks.
 
 \textbf{Foundation models} are large machine learning models
 trained on broad datasets that can be adapted to perform many
