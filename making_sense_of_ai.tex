@@ -918,6 +918,11 @@ their outputs, producing systematic distortions
 even when individual statements appear plausible
 \citep{Bender2021Parrots,NIST2024GenAI}.
 
+\paragraph{False Premises and Sycophancy}
+%The reliability of an AI response can depend substantially on how a question is framed.
+Asked why Marie Antoinette said ``Let them eat cake,'' a model might explain her motives rather than question the attribution, even though it would likely identify the quotation as apocryphal if asked directly. Models can possess the knowledge needed to reject a false premise without applying it \citep{Hu2023FalsePremises}. Benchmark testing also suggests that expressing confidence in an incorrect claim can make models less likely to challenge it \citep{LeJeune2025Phare}. A related problem is \emph{sycophancy}, in which models favor agreement with users over factual accuracy or sound judgment. Post-training based on human preferences (Section~\ref{sec:post-training}) may contribute to this behavior, since people tend to favor responses consistent with their own views \citep{Sharma2024Sycophancy}. These limitations are particularly consequential when users investigate subjects outside their areas of expertise.
+There, they may inadvertently introduce incorrect assumptions and fail to recognize errors in the resulting responses.
+
 \paragraph{Temporal Knowledge Limitations}
 A model's \textbf{training cutoff} (often called its \emph{knowledge
 cutoff}) is the most recent information included in its training.
@@ -981,6 +986,7 @@ The degree of human oversight should reflect the task, the system's demonstrated
 Faculty, staff, and students remain responsible for the accuracy of information they use or present, including AI-assisted work.
 
 Different limitations call for different verification practices.
+Examine the assumptions underlying both the question and the response. Ask whether a claim is true before asking why it is true.
 Check factual claims, quotations, and scholarly references
 against original sources; examine whether evidence and relevant
 perspectives are adequately represented; verify that information
