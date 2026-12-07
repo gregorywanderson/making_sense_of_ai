@@ -30,6 +30,10 @@
 % 6. Post-hyperref patches
 \usepackage{breakcites}
 
+% 7. Glossary
+\usepackage[nopostdot,nonumberlist,toc,section=section,numberedsection]{glossaries}
+\makeglossaries
+
 %\renewcommand{\footnoterule}{} % Uncomment to pass VerePDF UDL/accessibility tests
 
 \hypersetup{
@@ -59,6 +63,8 @@
 }
 
 \date{\today}
+
+\input{glossary}
 \begin{document}
 
 \maketitle
@@ -81,7 +87,7 @@ This document was developed in part through my participation as a representative
 \item\textbf{Explain}
 how contemporary AI models are trained and generate responses, including the roles of neural networks, optimization, computing hardware, pretraining, post-training, and inference.
 \item\textbf{Differentiate}
-  AI models, applications, and agents, and explain how their capabilities and limitations depend on training, access to information, external tools, and human oversight.
+AI models, applications, and agents; explain when a response draws only on what a model has learned and when it also uses external sources or tools; and explain the role of human oversight.
 \item\textbf{Explain}
 the main drivers of AI progress (model design, computation, and data), why that progress is uneven across tasks, and how to interpret benchmark evidence while recognizing its limitations.
 \item\textbf{Explain} why AI-generated information can be incorrect or incomplete, and select verification practices appropriate to the task and its consequences.
@@ -101,9 +107,9 @@ A second professor asks an AI assistant how ground-level ozone in the Chicago re
 has changed over the past twenty years.
 The assistant may retrieve EPA monitoring data and calculate trends, but selecting an appropriate measure of ozone and evaluating the data still require scientific judgment. In either case, the crucial question is not simply whether the response sounds convincing, but what information and methods the system actually used and how its conclusions can be checked.
 
-These examples distinguish what a model has learned from what an application can verify and do.
+Whether the system consults external sources or performs calculations depends on the application: a language model alone generates responses from its learned parameters and supplied input, while an application may also retrieve information, search the web, or execute software.
 
-\section{What Is Artificial Intelligence?}
+\section{What Is Artificial Intelligence?}\label{sec:what-is-ai}
 
 \textbf{Artificial intelligence (AI)} is a broad field of computer
 science concerned with developing systems capable of performing tasks
@@ -174,8 +180,7 @@ may involve additional training (\emph{fine-tuning}), providing
 task-specific instructions, or supplying relevant information
 at the time the model is used. Large language models are an
 important category of foundation models, but foundation
-models can also work with other modalities, such as images, audio, and video and other forms
-of data \citep{Bommasani2021}.
+models can also work with other modalities, such as images, audio, and video \citep{Bommasani2021}.
 
 For example, Google's \textbf{BERT} \citep{Devlin2019BERT} is a pretrained language model that can
 serve as the starting point for specialized systems that classify
@@ -207,8 +212,8 @@ amount of computation used to train them rather than by capability.
 \subsection{Relationships Among AI Technologies}
 
 Figure~\ref{fig:ai_relationships} summarizes the relationships among
-the principal AI technologies discussed above.
-
+the principal AI technologies discussed above.%
+\footnote{The diagram emphasizes contemporary AI technologies. Generative models need not use deep learning; other approaches to generating content include simpler statistical models and rule-based systems.}
 
 \begin{figure}[htbp]
 \centering
@@ -430,7 +435,7 @@ Nvidia is the leading supplier of GPUs used for advanced AI computing. Although 
 \citep{OECD2025AIInfrastructure}.
 
 
-\subsection{Neural Networks and Model Architectures}
+\subsection{Neural Networks and Model Architectures}\label{sec:architectures}
 
 Many contemporary AI models use artificial neural networks, computational systems consisting of interconnected layers of mathematical operations. Each connection carries a numerical weight. A node multiplies each incoming value by its weight, adds the results, and passes the total on, often after applying a simple mathematical rule. Training consists of adjusting these weights to reduce prediction errors.
 A small network may have a few dozen weights; the largest language models have hundreds of billions or more.
@@ -448,7 +453,7 @@ Consider the word \emph{bank} in the sentences ``The professor deposited her pay
 \paragraph{Other Architectures} Transformers are not the only neural-network design in use.
 %Earlier language models commonly used \emph{recurrent neural networks} (RNNs), which process sequences one element at a time;
 %transformers can process sequence positions in parallel during training, making efficient use of GPUs (Section 2.1).
-\emph{Convolutional neural networks} (CNNs), which detect local patterns such as edges and textures, remain widely used in image analysis, including medical imaging. \emph{Graph neural networks} (GNNs) operate on networks of connected elements, such as atoms in a molecule or points on a global weather grid, and underlie some AI weather-forecasting systems \citep{Lam2023GraphCast}. \emph{State space models} (SSMs) offer computational advantages when processing long sequences and are used in some contemporary language models, including models that combine SSMs with transformers \citep{GuDao2024Mamba,Lenz2025Jamba}. Many language models also incorporate a technique called \emph{mixture of experts} (MoE), in which only selected subnetworks, called experts, are activated for each token. This allows models to have more parameters without proportionately increasing the computation required to process each token \citep{Fedus2022Switch}. Diffusion, described in Section 1, is a generative modeling approach rather than a particular neural-network architecture; diffusion models can themselves incorporate transformers \citep{PeeblesXie2023DiT}.  These approaches can be combined within a single model.
+\emph{Convolutional neural networks} (CNNs), which detect local patterns such as edges and textures, remain widely used in image analysis, including medical imaging. \emph{Graph neural networks} (GNNs) operate on networks of connected elements, such as atoms in a molecule or points on a global weather grid, and underlie some AI weather-forecasting systems \citep{Lam2023GraphCast}. \emph{State space models} (SSMs) offer computational advantages when processing long sequences and are used in some contemporary language models, including models that combine SSMs with transformers \citep{GuDao2024Mamba,Lenz2025Jamba}. Many language models also incorporate a technique called \emph{mixture of experts} (MoE), in which only selected subnetworks, called experts, are activated for each token. This allows models to have more parameters without proportionately increasing the computation required to process each token \citep{Fedus2022Switch}. Diffusion, described in Section~\ref{sec:what-is-ai}, is a generative modeling approach rather than a particular neural-network architecture; diffusion models can themselves incorporate transformers \citep{PeeblesXie2023DiT}.  These approaches can be combined within a single model.
 
 \subsection{Pretraining}\label{sec:pretraining}
 
@@ -614,7 +619,7 @@ on some mathematical, programming, and multistep tasks
 
 
 \section{AI Models, Applications, and Agents}
-\subsection{Models and Applications}
+\subsection{Models and Applications}\label{sec:models-applications}
 ChatGPT, Claude, and Gemini are applications;
 each provides access to models developed by its company, such as OpenAI's GPT family (Claude and Gemini also name the underlying model families, which adds to the confusion).
 Developers typically offer several model families, generations, and variants, which differ in capability, speed, cost, and performance on particular tasks.
@@ -644,7 +649,7 @@ Through one interface, users can select among dozens of underlying models from d
 (including models from OpenAI, Anthropic, Google, and Perplexity),
 switch models mid-conversation, or collaborate with colleagues and students in shared workspaces. When users upload course documents or create custom assistants in BoodleBox, the application uses retrieval-augmented generation (RAG) and context-management techniques to supply relevant material to whichever model is selected, without altering the underlying model's weights. According to BoodleBox, its agreements with model providers prohibit the use of customer data for model training. Protections for student education records under FERPA are a separate matter, established through institutional agreements \citep{BoodleBox2026}.
 
-\subsection{Open-Weight Models and AI Sovereignty}
+\subsection{Open-Weight Models and AI Sovereignty}\label{sec:open-weight}
 
 \paragraph{Open-Weight Models}
 Some AI developers make the trained parameters, or weights, of their models available for others to download and use. These are called \textbf{open-weight models}. Examples include OpenAI's gpt-oss models, Amazon's Ergo, and models distributed by other developers through repositories such as Hugging Face. Open-weight models can often be run on independently managed computing infrastructure and adapted for specialized applications. However, making model weights available does not necessarily mean that the training data, training procedures, or all supporting software are publicly available. The distinction between open-weight and open-source models depends on what components are disclosed and the terms under which they may be used \citep{OpenAI2025GPTOSS,Amazon2026Ergo}.
@@ -653,7 +658,7 @@ Some AI developers make the trained parameters, or weights, of their models avai
 \paragraph{AI Sovereignty} refers to the ability of a country or organization to exercise control over the AI technologies it depends upon, including models, computing infrastructure, data, and their operation. Open-weight models can contribute to AI sovereignty by allowing organizations to operate models independently of their original developers. However, sovereignty also depends on access to computing resources, technical expertise, and other infrastructure. AI sovereignty is compatible with technological interdependence \citep{Brookings2026Sovereignty}.
 
 
-\subsection{AI Agents}
+\subsection{AI Agents}\label{sec:agents}
 Agents are systems that perceive their environment and take actions
 to achieve particular goals. Unlike a system that simply produces
 an output in response to an input, an agent can interact with its
@@ -698,7 +703,7 @@ An agent's autonomy depends on its design, permissions, and constraints. Some re
 \FloatBarrier
 \section{How AI Capabilities Are Advancing}\label{sec:progress}
 
-\subsection{Sources of Progress}
+\subsection{Sources of Progress}\label{sec:sources-of-progress}
 
 Improvements in AI capability have come from three broad sources: the design of models and training methods, the amount of computation used, and the amount and quality of training data. These contributions interact. Better methods make more efficient use of computation, and larger amounts of computation make it possible to learn from more data.
 
@@ -738,12 +743,12 @@ appropriateness of a lesson plan, or an ethical judgment---generating
 more examples does not necessarily produce better training data.
 Simulations are also limited by their fidelity. A model trained on simulated data cannot learn physical effects the simulation omits, and robots trained in simulation often perform worse in the real world. Generated data also have a more fundamental limit. A physics simulation can yield genuinely new predictions from established laws, and AI systems can help discover new mathematical results. But generated results do not by themselves establish new facts about the physical world; those require observation or experiment. Finally, training models repeatedly on their own unfiltered outputs can degrade performance, a phenomenon called model collapse \citep{Shumailov2024Collapse}.
 
-\subsection{Uneven Progress: The Jagged Frontier}
+\subsection{Uneven Progress: The Jagged Frontier}\label{sec:jagged-frontier}
 
 One counterintuitive feature of AI is that tasks humans find difficult are not necessarily the ones machines find difficult, and vice versa. In robotics and classical AI, this pattern is known as \textbf{Moravec's paradox}: high-level abstract reasoning (such as playing chess or manipulating formal symbols) often proved far easier to automate than low-level perception, physical coordination, and everyday common sense that humans perform effortlessly \citep{Moravec1988MindChildren}. A related pattern appears in contemporary generative AI, which researchers describe as a \textbf{jagged technological frontier} \citep{DellAcqua2026JaggedFrontier}. Tasks that appear equally difficult to a human expert can sit on opposite sides of an AI system's capability boundary: the same model that drafts complex computer code or synthesizes technical literature may stumble on straightforward counting, spatial reasoning, or subtle contextual judgment. In field experiments with knowledge workers, participants who used AI on tasks inside that frontier saw substantial gains in speed and quality, whereas those who relied on AI for tasks just outside the frontier were significantly more likely to produce incorrect results than colleagues working without AI \citep{DellAcqua2026JaggedFrontier}.
 One reason for this unevenness was noted above: progress has been fastest where results can be checked automatically.
 
-\subsection{Measuring Progress: Benchmarks}
+\subsection{Measuring Progress: Benchmarks}\label{sec:benchmarks}
 
 \paragraph{OSWorld -- AI Success Rates on Everyday Computer Tasks}
 
@@ -861,7 +866,7 @@ The episode illustrates this document's central theme: the result
 was accepted not because it sounded convincing, but because it
 could be checked independently.
 
-\subsection{Future Possibilities}
+\subsection{Future Possibilities}\label{sec:future-possibilities}
 
 Continued advances could enable AI systems to contribute increasingly to scientific research, software development, and the design of new AI systems. AI is already being used to assist AI research and development \citep{Anthropic2026RSI}.
 
@@ -896,7 +901,7 @@ its fit to a particular learner population and instructional goal.
 A business professor reviewing an AI-generated market forecast must
 inspect its assumptions and sources, even if the arithmetic is correct.
 
-\subsection{Why AI Systems Can Produce Incorrect or Incomplete Results}
+\subsection{Why AI Systems Can Produce Incorrect or Incomplete Results}\label{sec:incorrect-results}
 
 
 \paragraph{Hallucinations}
@@ -938,7 +943,7 @@ may overlook relevant details even when they fit. An application may
 compensate by selecting or retrieving portions of a document rather
 than supplying all of it at once.
 
-\subsection{Reliability and Human Oversight}
+\subsection{Reliability and Human Oversight}\label{sec:reliability-oversight}
 
 \paragraph{Interpretability}
 
@@ -1039,17 +1044,18 @@ Drafting definitions of common terminology is a task AI models perform as well a
 AI models are also able to provide correct, detailed explanations of the mathematics behind neural networks and
 gradient descent, although those details were not addressed in this manuscript.  Likewise, they can
 describe standard aspects of AI development quite capably.
-Generative AI was less useful in the framing of the document, although it continued to excel at
-identifying language in a draft that needed improvement and suggesting alternative text.
-AI models struggled most to identify gaps in explanations and to evaluate the document's pedagogy.
-However, once these gaps and missing elements were flagged, AI models
-were able to recognize the issues and to suggest helpful revisions.
+Generative AI was less useful in the framing of the document, although it continued to excel at identifying language in a draft that needed improvement and suggesting alternative text. AI models struggled most with recognizing gaps in explanations and evaluating the document's pedagogy. However, once these shortcomings were pointed out, AI models were able to understand them and suggest helpful revisions.
 
 As of December 2026, I do not think AI could have produced a document like this independently.
 While I believe it would have been possible to achieve a result of comparable quality without AI assistance,
 it would have required a much greater investment of time---perhaps an order of magnitude more.
 For works of this scope, AI's greatest contributions may be not to replace expertise or judgment,
 but to make their application far more efficient.
+
+\clearpage
+\appendix
+\glsaddall
+\printglossary[title={Glossary}]
 
 %\nocite{*}
 \bibliographystyle{plainnat}
