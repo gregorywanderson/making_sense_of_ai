@@ -5,8 +5,7 @@
 % BibTeX-compatible (UTF-8); entry order does not control bibliography sorting.
 %
 % Conventions (revised December 6, 2026):
-% - Authors: all authors listed when there are 25 or fewer; otherwise the
-%   first several authors followed by "and others".
+% - Authors: retain full author lists; biblatex-apa handles display truncation.
 % - Published papers cite the published version (journal or proceedings)
 %   with DOI or publisher URL; arXiv is used only for work not formally published.
 % - Titles in title case; proper nouns and acronyms protected with braces.
@@ -21,7 +20,7 @@
 %   Vaswani, Yuan, Ho2020.
 
 @article{Abramson2024AlphaFold3,
-  author   = {Abramson, Josh and Adler, Jonas and Dunger, Jack and others},
+  author   = {Josh Abramson and Jonas Adler and Jack Dunger and Richard Evans and Tim Green and Alexander Pritzel and Olaf Ronneberger and Lindsay Willmore and Andrew J. Ballard and Joshua Bambrick and Sebastian W. Bodenstein and David A. Evans and Chia-Chun Hung and Michael O’Neill and David Reiman and Kathryn Tunyasuvunakool and Zachary Wu and Akvilė Žemgulytė and Eirini Arvaniti and Charles Beattie and Ottavia Bertolli and Alex Bridgland and Alexey Cherepanov and Miles Congreve and Alexander I. Cowen-Rivers and Andrew Cowie and Michael Figurnov and Fabian B. Fuchs and Hannah Gladman and Rishub Jain and Yousuf A. Khan and Caroline M. R. Low and Kuba Perlin and Anna Potapenko and Pascal Savy and Sukhdeep Singh and Adrian Stecula and Ashok Thillaisundaram and Catherine Tong and Sergei Yakneen and Ellen D. Zhong and Michal Zielinski and Augustin Žídek and Victor Bapst and Pushmeet Kohli and Max Jaderberg and Demis Hassabis and John M. Jumper},
   title    = {Accurate Structure Prediction of Biomolecular Interactions with {AlphaFold} 3},
   journal  = {Nature},
   volume   = {630},
@@ -95,7 +94,7 @@
   keywords = {future-capabilities, scientific-research, commentary}
 }
 
-@misc{Apple2024AFM,
+@unpublished{Apple2024AFM,
   author        = {{Apple}},
   title         = {{Apple Intelligence} Foundation Language Models},
   year          = {2024},
@@ -103,6 +102,8 @@
   archivePrefix = {arXiv},
   primaryClass  = {cs.LG},
   url           = {https://arxiv.org/abs/2407.21075},
+  howpublished  = {Preprint},
+  institution   = {arXiv},
   keywords      = {architecture, small-language-models, hardware, applications, technical-report, preprint}
 }
 
@@ -116,14 +117,16 @@
   keywords  = {bias, training-data, reliability, commentary}
 }
 
-@misc{Bommasani2021,
-  author        = {Bommasani, Rishi and others},
+@unpublished{Bommasani2021,
+  author        = {Rishi Bommasani and Drew A. Hudson and Ehsan Adeli and Russ Altman and Simran Arora and von Arx, Sydney and Michael S. Bernstein and Jeannette Bohg and Antoine Bosselut and Emma Brunskill and Erik Brynjolfsson and Shyamal Buch and Dallas Card and Rodrigo Castellon and Niladri Chatterji and Annie Chen and Kathleen Creel and Jared Quincy Davis and Dora Demszky and Chris Donahue and Moussa Doumbouya and Esin Durmus and Stefano Ermon and John Etchemendy and Kawin Ethayarajh and Li, Fei-Fei and Chelsea Finn and Trevor Gale and Lauren Gillespie and Karan Goel and Noah Goodman and Shelby Grossman and Neel Guha and Tatsunori Hashimoto and Peter Henderson and John Hewitt and Daniel E. Ho and Jenny Hong and Kyle Hsu and Jing Huang and Thomas Icard and Saahil Jain and Dan Jurafsky and Pratyusha Kalluri and Siddharth Karamcheti and Geoff Keeling and Fereshte Khani and Omar Khattab and Pang Wei Koh and Mark Krass and Ranjay Krishna and Rohith Kuditipudi and Ananya Kumar and Faisal Ladhak and Mina Lee and Tony Lee and Jure Leskovec and Isabelle Levent and Xiang Lisa Li and Xuechen Li and Tengyu Ma and Ali Malik and Christopher D. Manning and Suvir Mirchandani and Eric Mitchell and Zanele Munyikwa and Suraj Nair and Avanika Narayan and Deepak Narayanan and Ben Newman and Allen Nie and Juan Carlos Niebles and Hamed Nilforoshan and Julian Nyarko and Giray Ogut and Laurel Orr and Isabel Papadimitriou and Joon Sung Park and Chris Piech and Eva Portelance and Christopher Potts and Aditi Raghunathan and Rob Reich and Hongyu Ren and Frieda Rong and Yusuf Roohani and Camilo Ruiz and Jack Ryan and Christopher Ré and Dorsa Sadigh and Shiori Sagawa and Keshav Santhanam and Andy Shih and Krishnan Srinivasan and Alex Tamkin and Rohan Taori and Armin W. Thomas and Florian Tramèr and Rose E. Wang and William Wang and Bohan Wu and Jiajun Wu and Yuhuai Wu and Sang Michael Xie and Michihiro Yasunaga and Jiaxuan You and Matei Zaharia and Michael Zhang and Tianyi Zhang and Xikun Zhang and Yuhui Zhang and Lucia Zheng and Kaitlyn Zhou and Percy Liang},
   title         = {On the Opportunities and Risks of Foundation Models},
   year          = {2021},
   eprint        = {2108.07258},
   archivePrefix = {arXiv},
   primaryClass  = {cs.LG},
   url           = {https://arxiv.org/abs/2108.07258},
+  howpublished  = {Preprint},
+  institution   = {arXiv},
   keywords      = {foundations, multimodal, reliability, review, technical-report, preprint, suggested-reading}
 }
 
@@ -246,7 +249,7 @@
 }
 
 @article{Guo2025DeepSeekR1,
-  author   = {Guo, Daya and others},
+  author   = {Daya Guo and Dejian Yang and Haowei Zhang and Junxiao Song and Peiyi Wang and Qihao Zhu and Runxin Xu and Ruoyu Zhang and Shirong Ma and Xiao Bi and Xiaokang Zhang and Xingkai Yu and Yu Wu and Z. F. Wu and Zhibin Gou and Zhihong Shao and Zhuoshu Li and Ziyi Gao and Aixin Liu and Bing Xue and Bingxuan Wang and Bochao Wu and Bei Feng and Chengda Lu and Chenggang Zhao and Chengqi Deng and Chong Ruan and Damai Dai and Deli Chen and Dongjie Ji and Erhang Li and Fangyun Lin and Fucong Dai and Fuli Luo and Guangbo Hao and Guanting Chen and Guowei Li and H. Zhang and Hanwei Xu and Honghui Ding and Huazuo Gao and Hui Qu and Hui Li and Jianzhong Guo and Jiashi Li and Jingchang Chen and Jingyang Yuan and Jinhao Tu and Junjie Qiu and Junlong Li and J. L. Cai and Jiaqi Ni and Jian Liang and Jin Chen and Kai Dong and Kai Hu and Kaichao You and Kaige Gao and Kang Guan and Kexin Huang and Kuai Yu and Lean Wang and Lecong Zhang and Liang Zhao and Litong Wang and Liyue Zhang and Lei Xu and Leyi Xia and Mingchuan Zhang and Minghua Zhang and Minghui Tang and Mingxu Zhou and Meng Li and Miaojun Wang and Mingming Li and Ning Tian and Panpan Huang and Peng Zhang and Qiancheng Wang and Qinyu Chen and Qiushi Du and Ruiqi Ge and Ruisong Zhang and Ruizhe Pan and Runji Wang and R. J. Chen and R. L. Jin and Ruyi Chen and Shanghao Lu and Shangyan Zhou and Shanhuang Chen and Shengfeng Ye and Shiyu Wang and Shuiping Yu and Shunfeng Zhou and Shuting Pan and S. S. Li and Shuang Zhou and Shaoqing Wu and Tao Yun and Tian Pei and Tianyu Sun and T. Wang and Wangding Zeng and Wen Liu and Wenfeng Liang and Wenjun Gao and Wenqin Yu and Wentao Zhang and W. L. Xiao and Wei An and Xiaodong Liu and Xiaohan Wang and Xiaokang Chen and Xiaotao Nie and Xin Cheng and Xin Liu and Xin Xie and Xingchao Liu and Xinyu Yang and Xinyuan Li and Xuecheng Su and Xuheng Lin and X. Q. Li and Xiangyue Jin and Xiaojin Shen and Xiaosha Chen and Xiaowen Sun and Xiaoxiang Wang and Xinnan Song and Xinyi Zhou and Xianzu Wang and Xinxia Shan and Y. K. Li and Y. Q. Wang and Y. X. Wei and Yang Zhang and Yanhong Xu and Yao Li and Yao Zhao and Yaofeng Sun and Yaohui Wang and Yi Yu and Yichao Zhang and Yifan Shi and Yiliang Xiong and Ying He and Yishi Piao and Yisong Wang and Yixuan Tan and Yiyang Ma and Yiyuan Liu and Yongqiang Guo and Yuan Ou and Yuduan Wang and Yue Gong and Yuheng Zou and Yujia He and Yunfan Xiong and Yuxiang Luo and Yuxiang You and Yuxuan Liu and Yuyang Zhou and Y. X. Zhu and Yanping Huang and Yaohui Li and Yi Zheng and Yuchen Zhu and Yunxian Ma and Ying Tang and Yukun Zha and Yuting Yan and Z. Z. Ren and Zehui Ren and Zhangli Sha and Zhe Fu and Zhean Xu and Zhenda Xie and Zhengyan Zhang and Zhewen Hao and Zhicheng Ma and Zhigang Yan and Zhiyu Wu and Zihui Gu and Zijia Zhu and Zijun Liu and Zilin Li and Ziwei Xie and Ziyang Song and Zizheng Pan and Zhen Huang and Zhipeng Xu and Zhongyu Zhang and Zhen Zhang},
   title    = {{DeepSeek-R1} Incentivizes Reasoning in {LLMs} through Reinforcement Learning},
   journal  = {Nature},
   volume   = {645},
@@ -284,7 +287,7 @@
 % Cited as the arXiv preprint: the NeurIPS 2022 version was published under a
 % different title ("An Empirical Analysis of Compute-Optimal Large Language
 % Model Training"), and the document cites the widely referenced preprint.
-@misc{Hoffmann2022Chinchilla,
+@unpublished{Hoffmann2022Chinchilla,
   author        = {Hoffmann, Jordan and Borgeaud, Sebastian and Mensch, Arthur and Buchatskaya, Elena and Cai, Trevor and Rutherford, Eliza and de Las Casas, Diego and Hendricks, Lisa Anne and Welbl, Johannes and Clark, Aidan and Hennigan, Tom and Noland, Eric and Millican, Katie and van den Driessche, George and Damoc, Bogdan and Guy, Aurelia and Osindero, Simon and Simonyan, Karen and Elsen, Erich and Rae, Jack W. and Vinyals, Oriol and Sifre, Laurent},
   title         = {Training Compute-Optimal Large Language Models},
   year          = {2022},
@@ -292,6 +295,8 @@
   archivePrefix = {arXiv},
   primaryClass  = {cs.CL},
   url           = {https://arxiv.org/abs/2203.15556},
+  howpublished  = {Preprint},
+  institution   = {arXiv},
   keywords      = {scaling, pretraining, training-data, primary-research, preprint}
 }
 
@@ -324,7 +329,7 @@
   journal  = {{ACM} Computing Surveys},
   volume   = {55},
   number   = {12},
-  pages    = {248:1--248:38},
+  eid      = {248},
   year     = {2023},
   doi      = {10.1145/3571730},
   url      = {https://doi.org/10.1145/3571730},
@@ -332,7 +337,7 @@
 }
 
 @article{Jumper2021AlphaFold,
-  author   = {Jumper, John and Evans, Richard and Pritzel, Alexander and others},
+  author   = {John Jumper and Richard Evans and Alexander Pritzel and Tim Green and Michael Figurnov and Olaf Ronneberger and Kathryn Tunyasuvunakool and Russ Bates and Augustin Žídek and Anna Potapenko and Alex Bridgland and Clemens Meyer and Simon A. A. Kohl and Andrew J. Ballard and Andrew Cowie and Bernardino Romera-Paredes and Stanislav Nikolov and Rishub Jain and Jonas Adler and Trevor Back and Stig Petersen and David Reiman and Ellen Clancy and Michal Zielinski and Martin Steinegger and Michalina Pacholska and Tamas Berghammer and Sebastian Bodenstein and David Silver and Oriol Vinyals and Andrew W. Senior and Koray Kavukcuoglu and Pushmeet Kohli and Demis Hassabis},
   title    = {Highly Accurate Protein Structure Prediction with {AlphaFold}},
   journal  = {Nature},
   volume   = {596},
@@ -343,7 +348,7 @@
   keywords = {scientific-research, primary-research}
 }
 
-@misc{Kaplan2020Scaling,
+@unpublished{Kaplan2020Scaling,
   author        = {Kaplan, Jared and McCandlish, Sam and Henighan, Tom and Brown, Tom B. and Chess, Benjamin and Child, Rewon and Gray, Scott and Radford, Alec and Wu, Jeffrey and Amodei, Dario},
   title         = {Scaling Laws for Neural Language Models},
   year          = {2020},
@@ -351,6 +356,8 @@
   archivePrefix = {arXiv},
   primaryClass  = {cs.LG},
   url           = {https://arxiv.org/abs/2001.08361},
+  howpublished  = {Preprint},
+  institution   = {arXiv},
   keywords      = {scaling, pretraining, primary-research, preprint}
 }
 
@@ -359,7 +366,7 @@
   title    = {{ChatGPT} for Good? {O}n Opportunities and Challenges of Large Language Models for Education},
   journal  = {Learning and Individual Differences},
   volume   = {103},
-  pages    = {102274},
+  eid      = {102274},
   year     = {2023},
   doi      = {10.1016/j.lindif.2023.102274},
   url      = {https://doi.org/10.1016/j.lindif.2023.102274},
@@ -401,7 +408,7 @@
   keywords = {scientific-research, verification, research-announcement}
 }
 
-@misc{LeJeune2025Phare,
+@unpublished{LeJeune2025Phare,
   author        = {Le Jeune, Pierre and Mal{\'e}zieux, Beno{\^i}t and Xiao, Weixuan and Dora, Matteo},
   title         = {{Phare}: A Safety Probe for Large Language Models},
   year          = {2025},
@@ -409,11 +416,13 @@
   archivePrefix = {arXiv},
   primaryClass  = {cs.CY},
   url           = {https://arxiv.org/abs/2505.11365},
+  howpublished  = {Preprint},
+  institution   = {arXiv},
   keywords      = {false-premises, sycophancy, hallucination, reliability, benchmarks, preprint, primary-research}
 }
 
 @inproceedings{Lenz2025Jamba,
-  author    = {Lenz, Barak and Lieber, Opher and Arazi, Alan and Bergman, Amir and Manevich, Avshalom and Peleg, Barak and Aviram, Ben and others},
+  author    = {Barak Lenz and Opher Lieber and Alan Arazi and Amir Bergman and Avshalom Manevich and Barak Peleg and Ben Aviram and Chen Almagor and Clara Fridman and Dan Padnos and Daniel Gissin and Daniel Jannai and Dor Muhlgay and Dor Zimberg and Edden Gerber and Elad Dolev and Eran Krakovsky and Erez Sa and Erez Schwartz and Gal Cohen and Gal Shachaf and Haim Rozenblum and Hofit Bata and Ido Blass and Inbal Magar and Itay Dalmedigos and Jhonathan Osin and Julie Fadlon and Maria Rozman and Matan Danos and Michael Gokhman and Mor Zusman and Naama Gidron and Nir Ratner and Noam Gat and Noam Rozen and Oded Fried and Ohad Leshno and Omer Antverg and Omri Abend and Or Dagan and Orit Cohavi and Raz Alon and Ro’i Belson and Roi Cohen and Rom Gilad and Roman Glozman and Shahar Lev and Shai Shalev-Shwartz and Shaked Meirom and Tal Delbari and Tal Ness and Tomer Asida and Ben Gal, Tom and Tom Braude and Uriya Pumerantz and Joshua Cohen and Yonatan Belinkov and Yuval Globerson and Yuval Levy and Yoav Shoham},
   title     = {{Jamba}: Hybrid {Transformer-Mamba} Language Models},
   booktitle = {International Conference on Learning Representations ({ICLR})},
   year      = {2025},
@@ -450,7 +459,7 @@
   journal  = {Patterns},
   volume   = {4},
   number   = {7},
-  pages    = {100779},
+  eid      = {100779},
   year     = {2023},
   doi      = {10.1016/j.patter.2023.100779},
   url      = {https://doi.org/10.1016/j.patter.2023.100779},
@@ -458,11 +467,10 @@
 }
 
 @misc{Lindsey2025Biology,
-  author       = {Lindsey, Jack and Gurnee, Wes and Ameisen, Emmanuel and Chen, Brian and Pearce, Adam and Turner, Nicholas L. and Citro, Craig and others},
+  author       = {Jack Lindsey and Wes Gurnee and Emmanuel Ameisen and Brian Chen and Adam Pearce and Nicholas L. Turner and Craig Citro and David Abrahams and Shan Carter and Basil Hosmer and Jonathan Marcus and Michael Sklar and Adly Templeton and Trenton Bricken and Callum McDougall and Hoagy Cunningham and Thomas Henighan and Adam Jermyn and Andy Jones and Andrew Persic and Zhenyi Qi and T. Ben Thompson and Sam Zimmerman and Kelley Rivoire and Thomas Conerly and Chris Olah and Joshua Batson},
   title        = {On the Biology of a Large Language Model},
   howpublished = {Transformer Circuits Thread},
-  year         = {2025},
-  month        = mar,
+  date         = {2025-03-27},
   url          = {https://transformer-circuits.pub/2025/attribution-graphs/biology.html},
   keywords     = {interpretability, architecture, primary-research, technical-report}
 }
@@ -824,13 +832,15 @@
   keywords = {agents, benchmarks, capability-trends}
 }
 
-@misc{Yuan2026OSWorld2,
-  author        = {Yuan, Mengqi and Zhou, Zilong and Xiong, Xinzhuang and Wu, Weiming and Sun, Jiayang and Song, Jiamin and Cui, Kaiqian and others},
+@unpublished{Yuan2026OSWorld2,
+  author        = {Mengqi Yuan and Zilong Zhou and Xinzhuang Xiong and Weiming Wu and Jiayang Sun and Jiamin Song and Kaiqian Cui and Bowen Wang and Haoyuan Wu and Yitong Li and Dunjie Lu and Haikong Lu and Qi Zhen and Xinyuan Wang and Jiaqi Deng and Yuhao Yang and Cheng Chen and Boyuan Zheng and Alex Su and Xiao Yu and Hao Zou and Saaket Agashe and Xing Han Lu and Manpreet Kaur and Zhengyang Qi and Vincent Sunn Chen and Frederic Sala and Dayiheng Liu and Junyang Lin and Zhou Yu and Yu Su and Siva Reddy and Xin Eric Wang and Peng Qi and Tianbao Xie and Tao Yu},
   title         = {{OSWorld} 2.0: Benchmarking Computer Use Agents on Long-Horizon Real-World Tasks},
   year          = {2026},
   eprint        = {2606.29537},
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
   url           = {https://arxiv.org/abs/2606.29537},
+  howpublished  = {Preprint},
+  institution   = {arXiv},
   keywords      = {agents, benchmarks, primary-research, preprint}
 }
