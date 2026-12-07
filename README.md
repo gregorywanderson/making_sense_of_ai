@@ -44,7 +44,7 @@ To build from source, use a LaTeX distribution with support for tagged PDF outpu
 
 ```sh
 pdflatex making_sense_of_ai
-bibtex making_sense_of_ai
+biber making_sense_of_ai
 makeglossaries making_sense_of_ai
 pdflatex making_sense_of_ai
 pdflatex making_sense_of_ai
