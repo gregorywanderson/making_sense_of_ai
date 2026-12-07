@@ -25,7 +25,9 @@ This document introduces artificial intelligence to faculty, students, and staff
 6. Further Reading and Resources
 7. Afterword: Reflections on Writing with AI
 
-The document also includes learning outcomes, an introduction built around two recurring queries, and references.
+Appendix A: Glossary
+
+The document also includes learning outcomes, an introduction built around two recurring queries, and references. The glossary gives a one-sentence definition of each key term and points to the section where it is explained.
 
 ## Files
 
@@ -34,17 +36,21 @@ The document also includes learning outcomes, an introduction built around two r
 | `making_sense_of_ai.pdf` | Compiled document |
 | `making_sense_of_ai.tex` | Main LaTeX source |
 | `ai.bib` | Bibliography (BibTeX) |
+| `glossary.tex` | Glossary entries (`glossaries` package) |
 | `optimization_figure.tex` | TikZ source for Figure 2 |
 | `images/` | Supporting figure files |
 
-To build from source, use a LaTeX distribution with support for tagged PDF output:
+To build from source, use a LaTeX distribution with support for tagged PDF output and the `glossaries` package:
 
 ```sh
 pdflatex making_sense_of_ai
 bibtex making_sense_of_ai
+makeglossaries making_sense_of_ai
 pdflatex making_sense_of_ai
 pdflatex making_sense_of_ai
 ```
+
+`makeglossaries` requires Perl. On systems without Perl (for example, some MiKTeX installations on Windows), use `makeglossaries-lite` instead.
 
 ## Accessibility
 
