@@ -20,7 +20,12 @@
 \usepackage{placeins}
 
 % 4. Bibliography & Citations (must be loaded before hyperref)
-\usepackage[authoryear,round]{natbib}
+\usepackage[american]{babel}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa,natbib=true]{biblatex}
+\addbibresource{ai.bib}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
 
 % 5. Hyperlinks (almost always loaded near the very end)
 \usepackage{hyperref}
@@ -1058,8 +1063,9 @@ but to make their application far more efficient.
 \printglossary[title={Glossary}]
 
 %\nocite{*}
-\bibliographystyle{plainnat}
-\bibliography{ai}
+%\bibliographystyle{plainnat}
+%\bibliography{ai}
+\printbibliography %[title={References}]
 
 \end{document}
 
