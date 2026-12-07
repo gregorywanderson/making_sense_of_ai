@@ -1,0 +1,252 @@
+% glossary.tex -- Glossary entries for "Making Sense of AI"
+%
+% Setup (in the preamble, AFTER hyperref):
+%   \usepackage[nopostdot,nonumberlist,toc,section=section,numberedsection]{glossaries}
+%   \makeglossaries
+%   \input{glossary}
+%
+% At the end of the document, after the Afterword and before the references:
+%   \appendix
+%   \glsaddall          % prints every entry; omit if you tag terms with \gls{key}
+%   \printglossary[title={Glossary}]
+%
+% Build sequence (like BibTeX):
+%   pdflatex file  ->  bibtex file  ->  makeglossaries file  ->  pdflatex file  ->  pdflatex file
+% (On Windows/MiKTeX without Perl, use makeglossaries-lite instead of makeglossaries.)
+%
+% Definitions are kept to one sentence and point to the section where the
+% term is explained, so the text remains the authoritative source.
+
+% Section references use labels in the main manuscript.
+
+\newglossaryentry{agent}{
+  name={agent},
+  description={A system that perceives its environment and takes actions to achieve goals, adjusting its approach based on results (Section~\ref{sec:agents}).}}
+
+\newglossaryentry{agent-harness}{
+  name={agent harness},
+  description={The software surrounding a model that runs an agent's control loop, provides tools, manages context, and enforces permissions; also called agent scaffolding (Section~\ref{sec:agents}).}}
+
+\newglossaryentry{ai-application}{
+  name={AI application},
+  description={A software system that provides access to one or more AI models and may incorporate additional tools and services (Section~\ref{sec:models-applications}).}}
+
+\newglossaryentry{ai-sovereignty}{
+  name={AI sovereignty},
+  description={The ability of a country or organization to control the AI technologies it depends on (Section~\ref{sec:open-weight}).}}
+
+\newglossaryentry{alignment}{
+  name={alignment},
+  description={Efforts to make a model's behavior match the intentions and values of its developers and users (Section~\ref{sec:post-training}).}}
+
+\newglossaryentry{agi}{
+  name={artificial general intelligence (AGI)},
+  description={A loosely defined term for AI systems that perform a broad range of intellectual tasks at or above human level (Section~\ref{sec:future-possibilities}).}}
+
+\newglossaryentry{ai}{
+  name={artificial intelligence (AI)},
+  description={The broad field concerned with systems that perform tasks ordinarily requiring aspects of human intelligence (Section~\ref{sec:what-is-ai}).}}
+
+\newglossaryentry{attention}{
+  name={attention},
+  description={A mechanism that allows a neural network to combine information from different parts of an input (Section~\ref{sec:architectures}).}}
+
+\newglossaryentry{benchmark}{
+  name={benchmark},
+  description={A standardized set of tasks used to measure and compare AI performance (Section~\ref{sec:benchmarks}).}}
+
+\newglossaryentry{cpu}{
+  name={central processing unit (CPU)},
+  description={A general-purpose processor designed to perform a wide variety of computational tasks (Section~\ref{sec:optimization}).}}
+
+\newglossaryentry{context-window}{
+  name={context window},
+  description={The amount of input information a model can accommodate when generating a response (Sections~\ref{sec:models-applications} and~\ref{sec:incorrect-results}).}}
+
+\newglossaryentry{cnn}{
+  name={convolutional neural network (CNN)},
+  description={A neural-network architecture that detects local patterns, widely used in image analysis (Section~\ref{sec:architectures}).}}
+
+\newglossaryentry{deep-learning}{
+  name={deep learning},
+  description={Machine learning using neural networks with multiple layers (Section~\ref{sec:what-is-ai}).}}
+
+\newglossaryentry{diffusion}{
+  name={diffusion},
+  description={A generative modeling approach that produces content by progressively removing noise from a random starting pattern (Sections~\ref{sec:what-is-ai} and~\ref{sec:architectures}).}}
+
+\newglossaryentry{false-premise}{
+  name={false premise},
+  description={An incorrect assumption underlying a question or argument (Section~\ref{sec:incorrect-results}).}}
+
+\newglossaryentry{fine-tuning}{
+  name={fine-tuning},
+  description={Additional training that adapts a pretrained model to particular tasks or behaviors (Sections~\ref{sec:what-is-ai} and~\ref{sec:post-training}).}}
+
+\newglossaryentry{foundation-model}{
+  name={foundation model},
+  description={A large model trained on broad data that can be adapted to many tasks (Section~\ref{sec:what-is-ai}).}}
+
+\newglossaryentry{frontier-model}{
+  name={frontier model},
+  description={One of the most capable general-purpose models available at a given time (Section~\ref{sec:what-is-ai}).}}
+
+\newglossaryentry{generative-ai}{
+  name={generative AI},
+  description={AI that produces new content such as text, images, audio, video, or code (Section~\ref{sec:what-is-ai}).}}
+
+\newglossaryentry{gradient-descent}{
+  name={gradient descent},
+  description={An optimization method that adjusts a model's weights in the direction that reduces the loss (Section~\ref{sec:optimization}).}}
+
+\newglossaryentry{gnn}{
+  name={graph neural network (GNN)},
+  description={A neural-network architecture that operates on networks of connected elements, such as molecules or weather grids (Section~\ref{sec:architectures}).}}
+
+\newglossaryentry{gpu}{
+  name={graphics processing unit (GPU)},
+  description={A processor designed for large numbers of parallel calculations, widely used to train and run AI models (Section~\ref{sec:optimization}).}}
+
+\newglossaryentry{hallucination}{
+  name={hallucination},
+  description={A generated claim that appears credible but is incorrect or fabricated (Section~\ref{sec:incorrect-results}).}}
+
+\newglossaryentry{inference}{
+  name={inference},
+  description={Using a trained model to generate outputs from new inputs (Section~\ref{sec:inference}).}}
+
+\newglossaryentry{interpretability}{
+  name={interpretability},
+  description={The extent to which a model's internal computations and their contributions to its outputs can be understood (Section~\ref{sec:reliability-oversight}).}}
+
+\newglossaryentry{jagged-frontier}{
+  name={jagged frontier},
+  description={The uneven boundary of AI capability, in which tasks of similar human difficulty may fall on opposite sides (Section~\ref{sec:jagged-frontier}).}}
+
+\newglossaryentry{knowledge-cutoff}{
+  name={knowledge cutoff},
+  description={The approximate date beyond which information is generally absent from a model's training data (Section~\ref{sec:incorrect-results}).}}
+
+\newglossaryentry{llm}{
+  name={large language model (LLM)},
+  description={A model trained on enormous collections of text and other data to process and generate language (Section~\ref{sec:what-is-ai}).}}
+
+\newglossaryentry{loss}{
+  name={loss},
+  description={A measure of prediction error that training seeks to minimize (Section~\ref{sec:optimization}).}}
+
+\newglossaryentry{machine-learning}{
+  name={machine learning (ML)},
+  description={A branch of AI in which computers learn patterns from data rather than relying only on programmed rules (Section~\ref{sec:what-is-ai}).}}
+
+\newglossaryentry{moe}{
+  name={mixture of experts (MoE)},
+  description={A technique in which only selected subnetworks, called experts, are activated for each token (Section~\ref{sec:architectures}).}}
+
+\newglossaryentry{modality}{
+  name={modality},
+  description={A type of information, such as text, images, audio, or video (Section~\ref{sec:what-is-ai}).}}
+
+\newglossaryentry{model-collapse}{
+  name={model collapse},
+  description={Degraded performance from repeatedly training models on their own unfiltered outputs (Section~\ref{sec:sources-of-progress}).}}
+
+\newglossaryentry{moravecs-paradox}{
+  name={Moravec's paradox},
+  description={The observation that tasks humans find difficult are not necessarily difficult to automate, and vice versa (Section~\ref{sec:jagged-frontier}).}}
+
+\newglossaryentry{multimodal-model}{
+  name={multimodal model},
+  description={A model that can accept or produce more than one modality (Section~\ref{sec:what-is-ai}).}}
+
+\newglossaryentry{neural-network}{
+  name={neural network},
+  description={A computational system of interconnected layers whose connection weights are adjusted during training (Section~\ref{sec:architectures}).}}
+
+\newglossaryentry{open-weight}{
+  name={open-weight model},
+  description={A model whose trained weights are available for others to download and use (Section~\ref{sec:open-weight}).}}
+
+\newglossaryentry{parameters}{
+  name={parameters},
+  description={Numerical values adjusted during model training, including the weights of neural-network connections (Sections~\ref{sec:what-is-ai} and~\ref{sec:architectures}).}}
+
+\newglossaryentry{post-training}{
+  name={post-training},
+  description={Additional training after pretraining intended to improve or modify a model's behavior and capabilities (Section~\ref{sec:post-training}).}}
+
+\newglossaryentry{pretraining}{
+  name={pretraining},
+  description={The initial training of a model on large datasets to develop broadly applicable capabilities (Section~\ref{sec:pretraining}).}}
+
+\newglossaryentry{prompt-injection}{
+  name={prompt injection},
+  description={An attempt to manipulate an AI system through unauthorized instructions supplied in its input or retrieved material (Section~\ref{sec:reliability-oversight}).}}
+
+\newglossaryentry{reasoning-model}{
+  name={reasoning model},
+  description={A model that devotes additional computation during inference to working through a problem before answering (Section~\ref{sec:inference}).}}
+
+\newglossaryentry{rsi}{
+  name={recursive self-improvement (RSI)},
+  description={A process in which improvements to an AI system increase its ability to make further improvements (Section~\ref{sec:future-possibilities}).}}
+
+\newglossaryentry{rl}{
+  name={reinforcement learning (RL)},
+  description={A training approach in which a model learns to favor actions or responses that receive higher rewards (Section~\ref{sec:post-training}).}}
+
+\newglossaryentry{rlhf}{
+  name={reinforcement learning from human feedback (RLHF)},
+  description={Reinforcement learning in which rewards are derived from human feedback or preferences (Section~\ref{sec:post-training}).}}
+
+\newglossaryentry{responsible-ai}{
+  name={responsible AI},
+  description={Approaches intended to promote the reliable, safe, accountable, and ethical development and use of AI (Section~\ref{sec:reliability-oversight}).}}
+
+\newglossaryentry{rag}{
+  name={retrieval-augmented generation (RAG)},
+  description={Supplying retrieved information to a generative model to help produce a response (Section~\ref{sec:inference}).}}
+
+\newglossaryentry{sample-efficiency}{
+  name={sample efficiency},
+  description={How effectively a model learns from a given amount of training data (Section~\ref{sec:pretraining}).}}
+
+\newglossaryentry{scaling-laws}{
+  name={scaling laws},
+  description={Empirical relationships describing how prediction error decreases as model size, data, and computation increase (Section~\ref{sec:sources-of-progress}).}}
+
+\newglossaryentry{slm}{
+  name={small language model (SLM)},
+  description={A language model with relatively few parameters, often suited to personal computers or mobile devices (Section~\ref{sec:what-is-ai}).}}
+
+\newglossaryentry{ssm}{
+  name={state space model (SSM)},
+  description={A neural-network architecture with computational advantages for long sequences, sometimes combined with transformers (Section~\ref{sec:architectures}).}}
+
+\newglossaryentry{sycophancy}{
+  name={sycophancy},
+  description={A tendency of models to favor agreement with users over accuracy or sound judgment (Section~\ref{sec:incorrect-results}).}}
+
+\newglossaryentry{synthetic-data}{
+  name={synthetic data},
+  description={Training data generated by simulations or AI models rather than collected from the world (Section~\ref{sec:sources-of-progress}).}}
+
+\newglossaryentry{task-completion-time-horizon}{
+  name={task-completion time horizon},
+  description={The human expert completion time of tasks at which an AI system has a specified probability of success (Section~\ref{sec:benchmarks}).}}
+
+\newglossaryentry{temperature}{
+  name={temperature},
+  description={A setting that controls how varied a model's generated responses are (Section~\ref{sec:inference}).}}
+
+\newglossaryentry{token}{
+  name={token},
+  description={A unit of text, such as a word, part of a word, or symbol, that a language model processes (Section~\ref{sec:pretraining}).}}
+
+\newglossaryentry{training-bias}{
+  name={training bias},
+  description={Systematic influences on model behavior arising from biases, omissions, or imbalances in training data (Section~\ref{sec:incorrect-results}).}}
+
+\newglossaryentry{transformer}{
+  name={transformer},
+  description={The neural-network architecture used by most contemporary large language models, built around attention (Section~\ref{sec:architectures}).}}
