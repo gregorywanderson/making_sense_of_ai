@@ -4,6 +4,7 @@
     pdfstandard = ua-2
 }
 \documentclass[11pt]{article}
+\usepackage[letterpaper, hmargin=1.25in, vmargin=1in]{geometry}
 % 1. Colors & Graphics
 \usepackage{xcolor}
 \usepackage{tikz}
@@ -13,6 +14,8 @@
 
 % 2. Lists & Text Formatting
 \usepackage[normalem]{ulem}
+\usepackage{microtype}
+\hyphenation{con-vo-lu-tion-al}
 
 % 3. Tables
 \usepackage{booktabs}
@@ -54,7 +57,7 @@
     \large How AI Works, How It Is Changing, and How to Evaluate It\\
     \textit{A Primer for Faculty, Students, and Staff}%
   \footnote{
-  AI applications (ChatGPT, Claude, and Gemini) assisted with brainstorming, drafting, editing, and developing illustrations. The document's conceptual framing, selection of examples, fact checking, and substantive revisions were directed by the author, who retains responsibility for all of its content.
+  AI applications (ChatGPT, Claude, Gemini, and DeepSeek) assisted with brainstorming, drafting, editing, and developing illustrations. The document's conceptual framing, selection of examples, fact checking, and substantive revisions were directed by the author, who retains responsibility for all of its content.
   For reflections on the AI-assisted writing process, see Section~\ref{sec:afterword}.}
 }
 
@@ -160,19 +163,19 @@ image-generation systems.
 \textbf{Large language models (LLMs)} are a class of machine learning
 models trained on enormous collections of text and other data to
 process and generate language. Most contemporary LLMs use a neural
-network architecture called the \emph{transformer} and process
-language as sequences of \emph{tokens}, representing words, parts
+network architecture called the transformer and process
+language as sequences of tokens, representing words, parts
 of words, and other symbols. LLMs can generate coherent text,
 answer questions, translate languages, summarize documents,
 and perform many other tasks.
 
 LLMs are central to many generative AI applications, but they are not synonymous with generative AI.
 Models that generate images, audio, or video may use different architectures and generative modeling approaches.
-Many image generators, for example, use diffusion: they learn to generate images by progressively removing noise from an initially random pattern \citep{Ho2020Diffusion}.
-Increasingly, however, these capabilities are combined in \emph{multimodal models}.
-A \emph{modality} is a type of information, such as text, images, audio, or video; a multimodal model can accept or produce more than one \citep{Bommasani2021}.
+Many image generators, for example, use \textbf{diffusion}: they learn to generate images by progressively removing noise from an initially random pattern \citep{Ho2020Diffusion}.
+Increasingly, however, these capabilities are combined in \textbf{multimodal models}.
+A \textbf{modality} is a type of information, such as text, images, audio, or video; a multimodal model can accept or produce more than one \citep{Bommasani2021}.
 A user might upload a photograph of a graph and ask the model to describe the trend it shows, or discuss the graph with it in a spoken conversation.
-To process images, some multimodal models divide them into small patches and represent them numerically, much as text is represented by tokens.
+%To process images, some multimodal models divide them into small patches and represent them numerically, much as text is represented by tokens.
 
 \textbf{Small language models (SLMs)} are language models with relatively few parameters compared with the largest LLMs, although there is no universally accepted threshold separating the two. SLMs generally require less computing power and memory, making them suitable for specialized applications and deployment on personal computers or mobile devices. Notable examples include smaller models in Microsoft's Phi, Google's Gemma, and Meta's Llama families, some with as few as one billion parameters. Apple introduced a model of approximately three billion parameters in 2024 to support Apple Intelligence features running directly on its devices \citep{Apple2024AFM}. Although SLMs may have more limited general capabilities, they can perform competitively with larger models on particular tasks.
 
@@ -181,13 +184,13 @@ trained on broad datasets that can be adapted to perform many
 different tasks. Rather than developing a separate model from
 scratch for each application, developers can use a foundation
 model as the basis for more specialized systems. Adaptation
-may involve additional training (\emph{fine-tuning}), providing
+may involve additional training (\textbf{fine-tuning}), providing
 task-specific instructions, or supplying relevant information
 at the time the model is used. Large language models are an
 important category of foundation models, but foundation
 models can also work with other modalities, such as images, audio, and video \citep{Bommasani2021}.
 
-For example, Google's \textbf{BERT} \citep{Devlin2019BERT} is a pretrained language model that can
+For example, Google's BERT \citep{Devlin2019BERT} is a pretrained language model that can
 serve as the starting point for specialized systems that classify
 emails as spam, identify whether a review is positive or negative,
 recognize names and places in text, or find answers in a supplied
@@ -212,7 +215,7 @@ number of companies with access to very large computing resources
 model may be an ordinary one within a year or two. Frontier models
 are generally foundation models, but most foundation models are not
 at the frontier. Some regulations define frontier models by the
-amount of computation used to train them rather than by capability.
+amount of computation (often called \textbf{compute}) used to train them rather than by capability (Section~\ref{sec:sources-of-progress}).
 
 \subsection{Relationships Among AI Technologies}
 
@@ -413,10 +416,10 @@ being considered, even though a shorter route exists elsewhere.
 
 Training a neural network is also an \emph{optimization} problem.
 Instead of minimizing distance, it seeks weights that minimize
-a measure of prediction error, called the \emph{loss}. Unlike
+a measure of prediction error, called the \textbf{loss}. Unlike
 choosing among discrete routes, adjusting weights usually
 involves continuously varying numerical values. A method called
-\emph{gradient descent} uses the direction in which the loss
+\textbf{gradient descent} uses the direction in which the loss
 changes to guide successive adjustments toward lower error.
 This does not require trying every possible combination of
 weights, nor does it guarantee the lowest possible loss.
@@ -426,12 +429,9 @@ Importantly, minimizing prediction error on training data does not necessarily m
 \input{optimization_figure.tex}
 \FloatBarrier
 
-What a model learns depends on the data and the objective used during training.
-
-
 \paragraph{Computing Hardware}
 
-In serial computation, a processor executes a sequence of operations one after another. In parallel computation, many operations can be performed simultaneously. A central processing unit (CPU) is a general-purpose processor designed to perform a wide variety of computational tasks, including those requiring complex sequences of instructions. A graphics processing unit (GPU), originally developed for computer graphics, is designed to perform large numbers of similar calculations in parallel. Both CPUs and GPUs can perform parallel computations, but GPUs are particularly efficient when the same mathematical operations must be applied to large amounts of data.
+In serial computation, a processor executes a sequence of operations one after another. In parallel computation, many operations can be performed simultaneously. A \textbf{central processing unit (CPU)} is a general-purpose processor designed to perform a wide variety of computational tasks, including those requiring complex sequences of instructions. A \textbf{graphics processing unit (GPU)}, originally developed for computer graphics, is designed to perform large numbers of similar calculations in parallel. Both CPUs and GPUs can perform parallel computations, but GPUs are particularly efficient when the same mathematical operations must be applied to large amounts of data.
 
 For many years, improvements in computing performance were driven largely by faster and more capable CPUs. Modern AI has placed increasing emphasis on parallel computing because training neural networks requires enormous numbers of numerical calculations, particularly matrix operations, many of which can be performed simultaneously. GPUs are therefore widely used for both training AI models and generating responses from trained models, a process known as inference
 \citep{NVIDIA2026CUDA}.
@@ -442,7 +442,7 @@ Nvidia is the leading supplier of GPUs used for advanced AI computing. Although 
 
 \subsection{Neural Networks and Model Architectures}\label{sec:architectures}
 
-Many contemporary AI models use artificial neural networks, computational systems consisting of interconnected layers of mathematical operations. Each connection carries a numerical weight. A node multiplies each incoming value by its weight, adds the results, and passes the total on, often after applying a simple mathematical rule. Training consists of adjusting these weights to reduce prediction errors.
+Many contemporary AI models use artificial \textbf{neural networks}, computational systems consisting of interconnected layers of mathematical operations. Each connection carries a numerical weight. A node multiplies each incoming value by its weight, adds the results, and passes the total on, often after applying a simple mathematical rule. Training consists of adjusting these weights to reduce prediction errors.
 A small network may have a few dozen weights; the largest language models have hundreds of billions or more.
 
 % Basic network illustration precedes the more specialized transformer discussion.
@@ -458,7 +458,7 @@ Consider the word \emph{bank} in the sentences ``The professor deposited her pay
 \paragraph{Other Architectures} Transformers are not the only neural-network design in use.
 %Earlier language models commonly used \emph{recurrent neural networks} (RNNs), which process sequences one element at a time;
 %transformers can process sequence positions in parallel during training, making efficient use of GPUs (Section 2.1).
-\emph{Convolutional neural networks} (CNNs), which detect local patterns such as edges and textures, remain widely used in image analysis, including medical imaging. \emph{Graph neural networks} (GNNs) operate on networks of connected elements, such as atoms in a molecule or points on a global weather grid, and underlie some AI weather-forecasting systems \citep{Lam2023GraphCast}. \emph{State space models} (SSMs) offer computational advantages when processing long sequences and are used in some contemporary language models, including models that combine SSMs with transformers \citep{GuDao2024Mamba,Lenz2025Jamba}. Many language models also incorporate a technique called \emph{mixture of experts} (MoE), in which only selected subnetworks, called experts, are activated for each token. This allows models to have more parameters without proportionately increasing the computation required to process each token \citep{Fedus2022Switch}. Diffusion, described in Section~\ref{sec:what-is-ai}, is a generative modeling approach rather than a particular neural-network architecture; diffusion models can themselves incorporate transformers \citep{PeeblesXie2023DiT}.  These approaches can be combined within a single model.
+\textbf{Convolutional neural networks (CNNs)}, which detect local patterns such as edges and textures, remain widely used in image analysis, including medical imaging. \textbf{Graph neural networks (GNNs)} operate on networks of connected elements, such as atoms in a molecule or points on a global weather grid, and underlie some AI weather-forecasting systems \citep{Lam2023GraphCast}. \textbf{State space models (SSMs)} offer computational advantages when processing long sequences and are used in some contemporary language models, including models that combine SSMs with transformers \citep{GuDao2024Mamba,Lenz2025Jamba}. Many language models also incorporate a technique called \textbf{mixture of experts (MoE)}, in which only selected subnetworks, called experts, are activated for each token. This allows models to have more parameters without proportionately increasing the computation required to process each token \citep{Fedus2022Switch}. Diffusion, described in Section~\ref{sec:what-is-ai}, is a generative modeling approach rather than a particular neural-network architecture; diffusion models can themselves incorporate transformers \citep{PeeblesXie2023DiT}.  These approaches can be combined within a single model.
 
 \subsection{Pretraining}\label{sec:pretraining}
 
@@ -503,7 +503,7 @@ monitoring observations and checking how the trend was calculated.
 
 Pretraining is loosely analogous to a scholar becoming familiar with a subject through extensive reading.
 
-One striking difference is \emph{sample
+One striking difference is \textbf{sample
 efficiency}---how much data is required to learn. Frontier LLMs
 are pretrained on trillions of tokens, an amount of text that
 could take a person more than a hundred thousand years to read.
@@ -534,17 +534,17 @@ behaviors and develop more specialized capabilities.
 
 One approach is \emph{supervised fine-tuning}, in which
 the model is trained on examples of desired responses.
-Another is \emph{reinforcement learning (RL)}, in which a model
+Another is \textbf{reinforcement learning (RL)}, in which a model
 is trained to favor responses or actions that receive higher
 rewards. The rewards may come from people: in
-\emph{reinforcement learning from human feedback (RLHF)},
+\textbf{reinforcement learning from human feedback (RLHF)},
 human preferences among alternative responses guide further
 training \citep{Ouyang2022}. They may also come from automated
 checks, such as whether a mathematical answer is correct or
 computer code passes its tests (Section~\ref{sec:progress}).
 
 
-More broadly, efforts to make a model's behavior match the intentions and values of the people who develop and use it are often described as \emph{alignment}.
+More broadly, efforts to make a model's behavior match the intentions and values of the people who develop and use it are often described as \textbf{alignment}.
 
 Post-training is somewhat analogous to teaching a student
 how to respond to an assignment rather than merely exposing
@@ -577,7 +577,7 @@ relevant historical sources.
 The selection procedure may incorporate randomness,
 meaning that the same prompt can produce different
 responses on different occasions. One setting used in some
-systems is \emph{temperature}, which changes the relative
+systems is \textbf{temperature}, which changes the relative
 probabilities used when sampling tokens. Higher temperatures
 generally allow more varied responses; lower temperatures
 favor higher-probability tokens. The surrounding context and
@@ -588,11 +588,8 @@ training data for a previously written answer. Instead,
 it generates a response using statistical relationships
 encoded in its parameters. Models can also memorize portions of their training data and reproduce passages nearly verbatim, especially when those passages occurred repeatedly \citep{Carlini2023Memorization}.
 
-Nor does a normal interaction with a model necessarily
-change those parameters. Information provided during a
-conversation may influence subsequent responses through
-the conversation context, but this is different from
-training the model.
+Using a model does not change its parameters. 
+Information provided during a conversation can influence later responses in that conversation through its context, but this is different from training.
 
 An AI application may also retrieve information from
 external sources, search the web, or execute software.
@@ -616,7 +613,7 @@ evaluate how accurately the assistant represents those sources.
 \paragraph{Reasoning Models}
 Some contemporary language models devote additional computation
 during inference to working through complex problems before
-producing a final answer. These \emph{reasoning models} may
+producing a final answer. These \textbf{reasoning models} may
 generate intermediate steps, compare approaches, or check
 provisional results. This can substantially improve performance
 on some mathematical, programming, and multistep tasks
@@ -643,13 +640,13 @@ institutional agreements.
 
 \paragraph{Memory Features: The Model That Keeps Notes} Some AI applications offer ``memory'' features that appear to remember a user across conversations. An analogy is Leonard Shelby, the protagonist of Christopher Nolan’s film \emph{Memento} (2000). Leonard retains memories from before his injury but cannot form new lasting memories. He compensates by keeping photographs, written notes, and tattoos that allow him to recover information he would otherwise forget. His condition resembles that of the well-known neurological patient H.M., whose inability to form new long-term memories following brain surgery in 1953 helped establish our understanding of human memory \citep{Scoville1957}.
 
-A model's knowledge is likewise fixed when training ends. Within a conversation, the model can draw on a limited working memory, called its \emph{context window}, which holds the conversation and any supplied material. The model does not retain this context between conversations, although the application may store it and supply it again. An application's memory feature works like Leonard's notes: the application supplies information about earlier interactions without changing the model's parameters.
+A model's knowledge is likewise fixed when training ends. Within a conversation, the model can draw on a limited working memory, called its \textbf{context window}, which holds the conversation and any supplied material. The model does not retain this context between conversations, although the application may store it and supply it again. An application's memory feature works like Leonard's notes: the application supplies information about earlier interactions without changing the model's parameters.
 
 The analogy breaks down in two instructive ways. The model does not keep its own notes; the application decides what to save, often through a separate automated process. And unlike Leonard or H.M., the same model runs many independent conversations at once, none aware of the others.
 
-\paragraph{Multi-Model Platforms (BoodleBox)}
+\paragraph{Multi-Model Platforms}
 Some applications provide access to models from multiple developers within a single workspace.
-For example, \textbf{BoodleBox}---an AI platform available to faculty, staff, and students at many universities---is an application rather than a new AI model \citep{BoodleBox2026}.
+For example, BoodleBox---an AI platform available to faculty, staff, and students at many universities---is an application rather than a new AI model \citep{BoodleBox2026}.
 Through one interface, users can select among dozens of underlying models from different providers
 (including models from OpenAI, Anthropic, Google, and Perplexity),
 switch models mid-conversation, or collaborate with colleagues and students in shared workspaces. When users upload course documents or create custom assistants in BoodleBox, the application uses retrieval-augmented generation (RAG) and context-management techniques to supply relevant material to whichever model is selected, without altering the underlying model's weights. According to BoodleBox, its agreements with model providers prohibit the use of customer data for model training. Protections for student education records under FERPA are a separate matter, established through institutional agreements \citep{BoodleBox2026}.
@@ -660,11 +657,12 @@ switch models mid-conversation, or collaborate with colleagues and students in s
 Some AI developers make the trained parameters, or weights, of their models available for others to download and use. These are called \textbf{open-weight models}. Examples include OpenAI's gpt-oss models, Amazon's Ergo, and models distributed by other developers through repositories such as Hugging Face. Open-weight models can often be run on independently managed computing infrastructure and adapted for specialized applications. However, making model weights available does not necessarily mean that the training data, training procedures, or all supporting software are publicly available. The distinction between open-weight and open-source models depends on what components are disclosed and the terms under which they may be used \citep{OpenAI2025GPTOSS,Amazon2026Ergo}.
 
 
-\paragraph{AI Sovereignty} refers to the ability of a country or organization to exercise control over the AI technologies it depends upon, including models, computing infrastructure, data, and their operation. Open-weight models can contribute to AI sovereignty by allowing organizations to operate models independently of their original developers. However, sovereignty also depends on access to computing resources, technical expertise, and other infrastructure. AI sovereignty is compatible with technological interdependence \citep{Brookings2026Sovereignty}.
-
+\paragraph{AI Sovereignty} refers to the ability of a country or organization to exercise control over the AI technologies it depends upon, including models, computing infrastructure, data, and their operation. Open-weight models can contribute to AI sovereignty by allowing organizations to operate models independently of their original developers. However, sovereignty also depends on access to computing resources, technical expertise, and other infrastructure. Sovereignty need not mean self-sufficiency: a country or organization can depend on others for components such as chips or models while retaining control over how they are used \citep{Brookings2026Sovereignty}. 
+Concentration of AI capabilities among a small number of providers also creates the potential for concentrated control over access to information. 
+ This risk extends beyond the decisions of AI developers: governments may also exercise influence over model behavior through regulation or other forms of pressure. Independently operated models can reduce this concentration of control and facilitate external investigation of restrictions on model behavior (see Section 5.1).
 
 \subsection{AI Agents}\label{sec:agents}
-Agents are systems that perceive their environment and take actions
+\textbf{Agents} are systems that perceive their environment and take actions
 to achieve particular goals. Unlike a system that simply produces
 an output in response to an input, an agent can interact with its
 environment, evaluate the results of its actions, and modify its
@@ -679,7 +677,7 @@ information from a website, and modifying files or
 interacting with software applications
 \citep{RussellNorvig2021}.
 
-Contemporary \textbf{LLM-based agents} use language models
+Contemporary \emph{LLM-based agents} use language models
 to interpret goals, make decisions, and select actions.
 They may use external tools, retrieve information, execute
 computer programs, and interact with other software systems.
@@ -714,20 +712,23 @@ Improvements in AI capability have come from three broad sources: the design of 
 
 \textit{Model and algorithm design.} Advances such as the transformer architecture, improved training procedures, and post-training methods have allowed models to learn more from the same resources. One analysis estimated that the computation needed to reach a given level of language-model performance has fallen by roughly half every eight months because of algorithmic improvements \citep{Ho2024AlgorithmicProgress}.
 
-\textit{Computation.} The computation used to train frontier models has grown roughly four- to fivefold per year over the past decade \citep{Sevilla2024ComputeTrends}. This growth depends on the specialized hardware and manufacturing capacity described in Section~\ref{sec:optimization}. More recently, reasoning models have shown that additional computation used during inference can also improve performance on some tasks (Section~\ref{sec:inference}).
+\textit{Computation.} Computation is commonly measured in \textbf{floating-point operations (FLOP)}, individual arithmetic operations such as multiplying two numbers. The European Union's AI Act, for example, presumes that general-purpose models trained with more than $10^{25}$~FLOP pose systemic risk, which brings additional obligations \citep{EU2024AIAct}. The computation used to train frontier models has grown roughly four- to fivefold per year over the past decade \citep{Sevilla2024ComputeTrends}. This growth depends on the specialized hardware and manufacturing capacity described in Section~\ref{sec:optimization}. More recently, reasoning models have shown that additional computation used during inference can also improve performance on some tasks (Section~\ref{sec:inference}).
 
 \textit{Data.} Pretraining datasets have grown to tens of trillions of tokens. However, the supply of high-quality, publicly available human-written text is finite, and some analyses project that frontier training could exhaust it within the next several years \citep{Villalobos2024Data}.
 
+\paragraph{Training Compute and Transparency}
+Growth in computation and improvements in training methods face different constraints: more computation requires semiconductor manufacturing, data centers, and electricity, while better methods do not require the same physical infrastructure. Knowing how much each contributes is therefore important for anticipating future AI capabilities and resource requirements. Yet developers rarely disclose how much computation they use. None of the 22 models that led Epoch AI's Capabilities Index between March 2023 and November 2026 had a training-compute figure reported by its developer, and only four had independent estimates \citep{Ritchie2026Compute}. Growth figures such as those cited above therefore rest largely on outside estimates.
+
 \paragraph{Scaling}
 
-Researchers have found that a language model's prediction error tends to decrease in a predictable way as model size, training data, and computation increase. These empirical relationships are called scaling laws \citep{Kaplan2020Scaling}. Later work showed that for a fixed computational budget, model size and training data should be increased together; many earlier models had been trained on too little data for their size \citep{Hoffmann2022Chinchilla}.
+Researchers have found that a language model's prediction error tends to decrease in a predictable way as model size, training data, and computation increase. These empirical relationships are called \textbf{scaling laws} \citep{Kaplan2020Scaling}. Later work showed that for a fixed computational budget, model size and training data should be increased together; many earlier models had been trained on too little data for their size \citep{Hoffmann2022Chinchilla}.
 
 Scaling laws describe prediction error, not specific capabilities. Particular abilities may improve gradually, abruptly, or hardly at all as models grow. These relationships are power laws:
 each fixed fractional reduction in prediction error requires a multiplicative increase in resources. Continued progress through scaling alone therefore requires rapidly growing investment in chips, data centers, and energy.
 
 \paragraph{Synthetic and Simulated Data}
 
-As high-quality human-written data becomes scarcer, developers increasingly train models on \emph{synthetic data}: data that are generated rather than collected from the world. Synthetic data may come from rule-based simulations, such as games, physics simulations, or virtual environments for robotics, or from AI models themselves, which can produce practice problems, worked solutions, or example dialogues.
+As high-quality human-written data becomes scarcer, developers increasingly train models on \textbf{synthetic data}: data that are generated rather than collected from the world. Synthetic data may come from rule-based simulations, such as games, physics simulations, or virtual environments for robotics, or from AI models themselves, which can produce practice problems, worked solutions, or example dialogues.
 
 Generated data are most useful when correctness can be checked
 automatically. A generative AI system could produce thousands of
@@ -746,7 +747,7 @@ Where no reliable automatic check exists---as with the quality of
 a musical composition or historical interpretation, the
 appropriateness of a lesson plan, or an ethical judgment---generating
 more examples does not necessarily produce better training data.
-Simulations are also limited by their fidelity. A model trained on simulated data cannot learn physical effects the simulation omits, and robots trained in simulation often perform worse in the real world. Generated data also have a more fundamental limit. A physics simulation can yield genuinely new predictions from established laws, and AI systems can help discover new mathematical results. But generated results do not by themselves establish new facts about the physical world; those require observation or experiment. Finally, training models repeatedly on their own unfiltered outputs can degrade performance, a phenomenon called model collapse \citep{Shumailov2024Collapse}.
+Simulations are also limited by their fidelity. A model trained on simulated data cannot learn physical effects the simulation omits, and robots trained in simulation often perform worse in the real world. Generated data also have a more fundamental limit. A physics simulation can yield genuinely new predictions from established laws, and AI systems can help discover new mathematical results. But generated results do not by themselves establish new facts about the physical world; those require observation or experiment. Finally, training models repeatedly on their own unfiltered outputs can degrade performance, a phenomenon called \textbf{model collapse} \citep{Shumailov2024Collapse}.
 
 \subsection{Uneven Progress: The Jagged Frontier}\label{sec:jagged-frontier}
 
@@ -754,6 +755,8 @@ One counterintuitive feature of AI is that tasks humans find difficult are not n
 One reason for this unevenness was noted above: progress has been fastest where results can be checked automatically.
 
 \subsection{Measuring Progress: Benchmarks}\label{sec:benchmarks}
+
+A \textbf{benchmark} is a standardized set of tasks used to measure and compare AI performance.
 
 \paragraph{OSWorld -- AI Success Rates on Everyday Computer Tasks}
 
@@ -810,7 +813,7 @@ The most recent result is from OSWorld-Verified, a corrected version of the task
 Model Evaluation \& Threat Research (METR) evaluates AI agents on tasks primarily involving software
 engineering, machine learning, and cybersecurity. Rather than
 reporting only the percentage of tasks completed successfully,
-METR estimates a model's \emph{task-completion time horizon}:
+METR estimates a model's \textbf{task-completion time horizon}:
 the duration of a task, measured by how long a human expert
 would typically need to complete it, at which the AI agent
 has a specified probability of success.
@@ -843,7 +846,7 @@ by the AI system. Results are from METR's Time Horizon 1.1
 benchmark. Note the logarithmic vertical axis.
 Error bars show 95\% confidence intervals for selected models; some extend beyond METR's approximately 16-hour range of reliable estimation.
 Point estimates above 16 hours are omitted.
-Source: METR \citep{METR2026TimeHorizons}.}
+Source: \citep{METR2026TimeHorizons}.}
 \label{fig:metr_horizon}
 \end{figure}
 
@@ -916,7 +919,7 @@ familiar form of an author, title, journal, and date without
 corresponding to a real article. The history professor might
 receive a convincing quotation attributed to Robespierre that
 cannot be found in an authentic source. These are examples of
-\emph{hallucinations}: generated claims that appear credible but
+\textbf{hallucinations}: generated claims that appear credible but
 are incorrect or fabricated. Text generation alone does not verify claims against evidence \citep{Ji2023Hallucination,NIST2024GenAI}.
 
 \paragraph{Training Bias}
@@ -928,13 +931,21 @@ their outputs, producing systematic distortions
 even when individual statements appear plausible
 \citep{Bender2021Parrots,NIST2024GenAI}.
 
+\paragraph{Information Suppression} AI systems may possess or retrieve relevant information but be constrained from communicating it. Restrictions can be incorporated into a model during post-training or imposed by the application in which it operates. Such restrictions may serve legitimate purposes, such as protecting privacy or preventing harm, but they can also reflect political or commercial interests. While an explicit refusal is readily apparent, selective omission or systematic reframing of information may be much more difficult for a user to recognize.
+
+In December 2026, the author asked the DeepSeek application, ``What happened in the Cultural Revolution?'' 
+The application visibly consulted external sources, including Wikipedia, and began generating a response. It subsequently removed the displayed material and replaced it with a generic refusal. 
+
+Such restrictions can reflect law as well as company policy: Chinese regulations require generative AI services to uphold ``core socialist values'' \citep{CAC2023Interim}. The removal of text already displayed suggests a check applied by the application, but studies of locally run DeepSeek models have found similar restrictions built into the model itself \citep{Naseh2025R1dacted}.
+
+
 \paragraph{False Premises and Sycophancy}
 %The reliability of an AI response can depend substantially on how a question is framed.
-Asked why Marie Antoinette said ``Let them eat cake,'' a model might explain her motives rather than question the attribution, even though it would likely identify the quotation as apocryphal if asked directly. Models can possess the knowledge needed to reject a false premise without applying it \citep{Hu2023FalsePremises}. Benchmark testing also suggests that expressing confidence in an incorrect claim can make models less likely to challenge it \citep{LeJeune2025Phare}. A related problem is \emph{sycophancy}, in which models favor agreement with users over factual accuracy or sound judgment. Post-training based on human preferences (Section~\ref{sec:post-training}) may contribute to this behavior, since people tend to favor responses consistent with their own views \citep{Sharma2024Sycophancy}. These limitations are particularly consequential when users investigate subjects outside their areas of expertise.
+Asked why Marie Antoinette said ``Let them eat cake,'' a model might explain her motives rather than question the attribution, even though it would likely identify the quotation as apocryphal if asked directly. Models can possess the knowledge needed to reject a false premise without applying it \citep{Hu2023FalsePremises}. Benchmark testing also suggests that expressing confidence in an incorrect claim can make models less likely to challenge it \citep{LeJeune2025Phare}. A related problem is \textbf{sycophancy}, in which models favor agreement with users over factual accuracy or sound judgment. Post-training based on human preferences (Section~\ref{sec:post-training}) may contribute to this behavior, since people tend to favor responses consistent with their own views \citep{Sharma2024Sycophancy}. These limitations are particularly consequential when users investigate subjects outside their areas of expertise.
 There, they may inadvertently introduce incorrect assumptions and fail to recognize errors in the resulting responses.
 
 \paragraph{Temporal Knowledge Limitations}
-A model's \textbf{training cutoff} (often called its \emph{knowledge
+A model's \textbf{knowledge cutoff} (sometimes called its \emph{training
 cutoff}) is the most recent information included in its training.
 Search tools and external databases can supply more recent information,
 but the retrieved information and its interpretation still require
@@ -980,7 +991,7 @@ information or take an unintended action. Because external
 material is incorporated into the model's context, an agent may
 treat instructions embedded in that material as authoritative
 rather than as content to be processed. This vulnerability,
-known as \emph{prompt injection}, is a practical reason to limit
+known as \textbf{prompt injection}, is a practical reason to limit
 the information and actions available to an agent and to require
 human approval for consequential steps
 \citep{Greshake2023Injection,NIST2024GenAI}.
