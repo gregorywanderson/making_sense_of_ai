@@ -4,7 +4,7 @@
 % suggested-reading identifies resources in Section 6 of the current manuscript.
 % BibTeX-compatible (UTF-8); entry order does not control bibliography sorting.
 %
-% Conventions (revised December 6, 2026):
+% Conventions (revised December 6, 2026; entries added December 8, 2026):
 % - Authors: retain full author lists; biblatex-apa handles display truncation.
 % - Published papers cite the published version (journal or proceedings)
 %   with DOI or publisher URL; arXiv is used only for work not formally published.
@@ -18,6 +18,8 @@
 %   publisher, proceedings, or arXiv records on December 6, 2026: Carlini, Hoffmann,
 %   Kasneci, Lam, Lenz, Lewis2020, Liang, Lindsey, OSWorld (Xie), Ouyang, Varadi,
 %   Vaswani, Yuan, Ho2020.
+% Added December 8, 2026 (metadata checked against source pages):
+%   CAC2023Interim, EU2024AIAct, Naseh2025R1dacted, Ritchie2026Compute.
 
 @article{Abramson2024AlphaFold3,
   author   = {Josh Abramson and Jonas Adler and Jack Dunger and Richard Evans and Tim Green and Alexander Pritzel and Olaf Ronneberger and Lindsay Willmore and Andrew J. Ballard and Joshua Bambrick and Sebastian W. Bodenstein and David A. Evans and Chia-Chun Hung and Michael O’Neill and David Reiman and Kathryn Tunyasuvunakool and Zachary Wu and Akvilė Žemgulytė and Eirini Arvaniti and Charles Beattie and Ottavia Bertolli and Alex Bridgland and Alexey Cherepanov and Miles Congreve and Alexander I. Cowen-Rivers and Andrew Cowie and Michael Figurnov and Fabian B. Fuchs and Hannah Gladman and Rishub Jain and Yousuf A. Khan and Caroline M. R. Low and Kuba Perlin and Anna Potapenko and Pascal Savy and Sukhdeep Singh and Adrian Stecula and Ashok Thillaisundaram and Catherine Tong and Sergei Yakneen and Ellen D. Zhong and Michal Zielinski and Augustin Žídek and Victor Bapst and Pushmeet Kohli and Max Jaderberg and Demis Hassabis and John M. Jumper},
@@ -149,6 +151,16 @@
   keywords    = {sovereignty, open-weight, hardware, institutional-report}
 }
 
+@misc{CAC2023Interim,
+  author   = {{Cyberspace Administration of China}},
+  title    = {Interim Measures for the Management of Generative Artificial Intelligence Services},
+  year     = {2023},
+  month    = jul,
+  url      = {https://www.chinalawtranslate.com/en/generative-ai-interim/},
+  note     = {Issued jointly with six other agencies; effective August 15, 2023. English translation by China Law Translate},
+  keywords = {information-suppression, regulation, legislation}
+}
+
 @inproceedings{Carlini2023Memorization,
   author    = {Carlini, Nicholas and Ippolito, Daphne and Jagielski, Matthew and Lee, Katherine and Tram{\`e}r, Florian and Zhang, Chiyuan},
   title     = {Quantifying Memorization Across Neural Language Models},
@@ -192,6 +204,15 @@
   note     = {Online dataset},
   urldate  = {2026-11-21},
   keywords = {benchmarks, capability-trends, dataset}
+}
+
+@misc{EU2024AIAct,
+  author   = {{European Parliament and Council of the European Union}},
+  title    = {Regulation ({EU}) 2024/1689 Laying Down Harmonised Rules on Artificial Intelligence ({Artificial Intelligence Act})},
+  year     = {2024},
+  url      = {https://eur-lex.europa.eu/eli/reg/2024/1689/oj},
+  note     = {Article 51(2)},
+  keywords = {scaling, regulation, legislation}
 }
 
 @article{Fedus2022Switch,
@@ -287,6 +308,7 @@
 % Cited as the arXiv preprint: the NeurIPS 2022 version was published under a
 % different title ("An Empirical Analysis of Compute-Optimal Large Language
 % Model Training"), and the document cites the widely referenced preprint.
+
 @unpublished{Hoffmann2022Chinchilla,
   author        = {Hoffmann, Jordan and Borgeaud, Sebastian and Mensch, Arthur and Buchatskaya, Elena and Cai, Trevor and Rutherford, Eliza and de Las Casas, Diego and Hendricks, Lisa Anne and Welbl, Johannes and Clark, Aidan and Hennigan, Tom and Noland, Eric and Millican, Katie and van den Driessche, George and Damoc, Bogdan and Guy, Aurelia and Osindero, Simon and Simonyan, Karen and Elsen, Erich and Rae, Jack W. and Vinyals, Oriol and Sifre, Laurent},
   title         = {Training Compute-Optimal Large Language Models},
@@ -514,6 +536,19 @@
   keywords  = {foundations, capability-trends, future-capabilities, book}
 }
 
+@unpublished{Naseh2025R1dacted,
+  author        = {Naseh, Ali and Chaudhari, Harsh and Roh, Jaechul and Wu, Mingshi and Oprea, Alina and Houmansadr, Amir},
+  title         = {{R1dacted}: Investigating Local Censorship in {DeepSeek's} {R1} Language Model},
+  year          = {2025},
+  eprint        = {2505.12625},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2505.12625},
+  howpublished  = {Preprint},
+  institution   = {arXiv},
+  keywords      = {information-suppression, open-weight, primary-research, preprint}
+}
+
 @misc{NEIUWorkingGroup2026,
   author   = {{NEIU AI Institute Working Group}},
   title    = {{AI} Literacy Includes},
@@ -646,6 +681,15 @@
   doi       = {10.1109/ICCV51070.2023.00387},
   url       = {https://doi.org/10.1109/ICCV51070.2023.00387},
   keywords  = {architecture, diffusion, primary-research}
+}
+
+@misc{Ritchie2026Compute,
+  author   = {Ritchie, Hannah and Ortiz-Ospina, Esteban and Bachler, Daniel},
+  title    = {{AI} Leaders Say They Want Transparency: {Here's} One Metric They Could Start With},
+  date     = {2026-12-07},
+  url      = {https://ourworldindata.org/ai-leaders-say-they-want-transparency-heres-one-metric-they-could-start-with},
+  note     = {Our World in Data},
+  keywords = {scaling, capability-trends, transparency, commentary}
 }
 
 @book{RussellNorvig2021,
