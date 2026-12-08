@@ -846,7 +846,7 @@ by the AI system. Results are from METR's Time Horizon 1.1
 benchmark. Note the logarithmic vertical axis.
 Error bars show 95\% confidence intervals for selected models; some extend beyond METR's approximately 16-hour range of reliable estimation.
 Point estimates above 16 hours are omitted.
-Source: \citep{METR2026TimeHorizons}.}
+Source: \citet{METR2026TimeHorizons}.}
 \label{fig:metr_horizon}
 \end{figure}
 
@@ -1052,7 +1052,7 @@ A foundational academic treatment of foundation models, their capabilities, limi
 \paragraph{OECD -- Explanatory Memorandum on the Updated OECD Definition of an AI System (2024)}
   An accessible reference for understanding how AI systems are defined and why the boundaries of the term can be difficult to establish \citep{OECD2024AIDefinition}.
 
-\clearpage  
+%\clearpage  
 \section{Afterword: Reflections on Writing with AI}\label{sec:afterword}
 
 The process of writing this paper illustrated both the capabilities and limitations of generative AI.
@@ -1073,10 +1073,8 @@ but to make their application far more efficient.
 \glsaddall
 \printglossary[title={Glossary}]
 
-%\nocite{*}
-%\bibliographystyle{plainnat}
-%\bibliography{ai}
-\printbibliography %[title={References}]
+\clearpage
+\printbibliography[heading=bibintoc]
 
 \end{document}
 
