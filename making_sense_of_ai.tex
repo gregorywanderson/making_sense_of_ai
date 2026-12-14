@@ -57,7 +57,8 @@
     \large How AI Works, How It Is Changing, and How to Evaluate It\\
     \textit{A Primer for Faculty, Students, and Staff}%
   \footnote{
-  AI applications (ChatGPT, Claude, Gemini, and DeepSeek) assisted with brainstorming, drafting, editing, and developing illustrations. The document's conceptual framing, selection of examples, fact checking, and substantive revisions were directed by the author, who retains responsibility for all of its content.
+  AI applications (ChatGPT, Claude, Gemini, and DeepSeek) assisted with brainstorming, drafting, editing, and developing illustrations.
+  Google Research's Deep Review provided an automated review of a late draft. The document's conceptual framing, selection of examples, fact checking, and substantive revisions were directed by the author, who retains responsibility for all of its content.
   For reflections on the AI-assisted writing process, see Section~\ref{sec:afterword}.}
 }
 
@@ -146,7 +147,7 @@ calculator, for example, follows programmed mathematical
 procedures to perform arithmetic. It does not learn how to
 multiply by examining examples of multiplication.
 
-In contrast, a machine learning algorithm learns from training data by adjusting the parameters of a mathematical model to improve its performance on a particular task. Once trained, the model can apply what it has learned to new data. For example, an email spam filter can learn to distinguish legitimate messages from spam by analyzing examples of both.
+In contrast, a machine learning algorithm learns from training data by adjusting the parameters (adjustable numerical values) of a mathematical model to improve its performance on a particular task. Once trained, the model can apply what it has learned to new data. For example, an email spam filter can learn to distinguish legitimate messages from spam by analyzing examples of both.
 
 Most contemporary AI applications use machine learning. Earlier approaches relied heavily on explicitly programmed rules, logical inference, and expert systems.
 
@@ -157,8 +158,8 @@ including text, images, audio, video, and computer code. Unlike
 systems designed primarily to classify information or make predictions
 about existing data, generative AI models learn statistical patterns
 that allow them to produce new outputs in response to instructions
-or other inputs. Examples include ChatGPT, Claude, Gemini, and AI
-image-generation systems.
+or other inputs. Examples of generative AI applications and systems
+include ChatGPT, Claude, Gemini, and AI image-generation systems.
 
 \textbf{Large language models (LLMs)} are a class of machine learning
 models trained on enormous collections of text and other data to
@@ -178,6 +179,8 @@ A user might upload a photograph of a graph and ask the model to describe the tr
 %To process images, some multimodal models divide them into small patches and represent them numerically, much as text is represented by tokens.
 
 \textbf{Small language models (SLMs)} are language models with relatively few parameters compared with the largest LLMs, although there is no universally accepted threshold separating the two. SLMs generally require less computing power and memory, making them suitable for specialized applications and deployment on personal computers or mobile devices. Notable examples include smaller models in Microsoft's Phi, Google's Gemma, and Meta's Llama families, some with as few as one billion parameters. Apple introduced a model of approximately three billion parameters in 2024 to support Apple Intelligence features running directly on its devices \citep{Apple2024AFM}. Although SLMs may have more limited general capabilities, they can perform competitively with larger models on particular tasks.
+Many small models are produced by distillation from larger ones
+(Section~\ref{sec:sources-of-progress}).
 
 \textbf{Foundation models} are large machine learning models
 trained on broad datasets that can be adapted to perform many
@@ -220,8 +223,7 @@ amount of computation (often called \textbf{compute}) used to train them rather 
 \subsection{Relationships Among AI Technologies}
 
 Figure~\ref{fig:ai_relationships} summarizes the relationships among
-the principal AI technologies discussed above.%
-\footnote{The diagram emphasizes contemporary AI technologies. Generative models need not use deep learning; other approaches to generating content include simpler statistical models and rule-based systems.}
+the principal AI technologies discussed above.
 
 \begin{figure}[htbp]
 \centering
@@ -284,7 +286,10 @@ alt={Nested regions show AI containing machine learning, which contains deep lea
 AI, machine learning, and deep learning form a hierarchy.
 Foundation models and generative AI overlap, but neither
 category is strictly a subset of the other. The diagram
-is schematic rather than a complete classification.}
+is schematic rather than a complete classification and emphasizes
+contemporary technologies. Generative models need not use deep
+learning; other approaches to generating content include simpler
+statistical models and rule-based systems.}
 \label{fig:ai_relationships}
 \end{figure}
 
@@ -415,7 +420,7 @@ a route that cannot be improved by the particular small changes
 being considered, even though a shorter route exists elsewhere.
 
 Training a neural network is also an \emph{optimization} problem.
-Instead of minimizing distance, it seeks weights that minimize
+Instead of minimizing distance, it seeks values of the network's weights (its parameters) that minimize
 a measure of prediction error, called the \textbf{loss}. Unlike
 choosing among discrete routes, adjusting weights usually
 involves continuously varying numerical values. A method called
@@ -442,7 +447,7 @@ Nvidia is the leading supplier of GPUs used for advanced AI computing. Although 
 
 \subsection{Neural Networks and Model Architectures}\label{sec:architectures}
 
-Many contemporary AI models use artificial \textbf{neural networks}, computational systems consisting of interconnected layers of mathematical operations. Each connection carries a numerical weight. A node multiplies each incoming value by its weight, adds the results, and passes the total on, often after applying a simple mathematical rule. Training consists of adjusting these weights to reduce prediction errors.
+Many contemporary AI models use artificial \textbf{neural networks}, computational systems consisting of interconnected layers of mathematical operations. Each connection carries a numerical weight, one of the model's parameters. A node multiplies each incoming value by its weight, adds the results, and passes the total on, often after applying a simple mathematical rule. Training consists of adjusting these weights to reduce prediction errors.
 A small network may have a few dozen weights; the largest language models have hundreds of billions or more.
 
 % Basic network illustration precedes the more specialized transformer discussion.
@@ -453,7 +458,7 @@ A small network may have a few dozen weights; the largest language models have h
 Most contemporary large language models use a neural-network architecture called the \textbf{transformer}, introduced by Vaswani and colleagues in 2017 \citep{Vaswani2017}.
 A central feature of transformers is a mechanism called \textbf{attention}, which allows the model to combine information from different parts of an input sequence when processing each token.
 
-Consider the word \emph{bank} in the sentences ``The professor deposited her paycheck at the \emph{bank}'' and ``The professor sat on the \emph{bank} of the river.'' The word has different meanings depending on its context. An attention mechanism allows the representation of \emph{bank} to incorporate information from other words, such as paycheck or river. The model calculates how strongly different tokens contribute to one another's representations, using relationships learned during training. This process helps the model distinguish different meanings and interpret relationships within a sentence.
+Consider the word \emph{bank} in the sentences ``The professor deposited her paycheck at the \emph{bank}'' and ``The professor sat on the river \emph{bank}.'' The word has different meanings depending on its context. An attention mechanism allows the representation of \emph{bank} to incorporate information from other words, such as paycheck or river. The model calculates how strongly different tokens contribute to one another's representations, using relationships learned during training. This process helps the model distinguish different meanings and interpret relationships within a sentence.
 
 \paragraph{Other Architectures} Transformers are not the only neural-network design in use.
 %Earlier language models commonly used \emph{recurrent neural networks} (RNNs), which process sequences one element at a time;
@@ -553,6 +558,8 @@ historical writing during pretraining may learn through
 post-training to answer a direct question, organize an
 explanation, or acknowledge uncertainty.
 
+Post-training improves how a model responds, but it does not guarantee accuracy: rewards based on human preferences reflect what raters find helpful or convincing, which is not necessarily what is correct
+(Section~\ref{sec:incorrect-results}).
 \subsection{Inference: Generating a Response}\label{sec:inference}
 
 Once a model has been trained, it can be used to generate
@@ -588,7 +595,7 @@ training data for a previously written answer. Instead,
 it generates a response using statistical relationships
 encoded in its parameters. Models can also memorize portions of their training data and reproduce passages nearly verbatim, especially when those passages occurred repeatedly \citep{Carlini2023Memorization}.
 
-Using a model does not change its parameters. 
+Ordinarily, using a trained language model does not change its parameters.
 Information provided during a conversation can influence later responses in that conversation through its context, but this is different from training.
 
 An AI application may also retrieve information from
@@ -649,12 +656,12 @@ Some applications provide access to models from multiple developers within a sin
 For example, BoodleBox---an AI platform available to faculty, staff, and students at many universities---is an application rather than a new AI model \citep{BoodleBox2026}.
 Through one interface, users can select among dozens of underlying models from different providers
 (including models from OpenAI, Anthropic, Google, and Perplexity),
-switch models mid-conversation, or collaborate with colleagues and students in shared workspaces. When users upload course documents or create custom assistants in BoodleBox, the application uses retrieval-augmented generation (RAG) and context-management techniques to supply relevant material to whichever model is selected, without altering the underlying model's weights. According to BoodleBox, its agreements with model providers prohibit the use of customer data for model training. Protections for student education records under FERPA are a separate matter, established through institutional agreements \citep{BoodleBox2026}.
+switch models mid-conversation, or collaborate with colleagues and students in shared workspaces. When users upload course documents or create custom assistants in BoodleBox, the application uses retrieval-augmented generation (RAG) and context-management techniques to supply relevant material to whichever model is selected, without altering the underlying model's weights. According to BoodleBox, its agreements with model providers prohibit the use of customer data for model training. Protections for student education records under the Family Educational Rights and Privacy Act (FERPA) are a separate matter, established through institutional agreements \citep{BoodleBox2026}.
 
 \subsection{Open-Weight Models and AI Sovereignty}\label{sec:open-weight}
 
 \paragraph{Open-Weight Models}
-Some AI developers make the trained parameters, or weights, of their models available for others to download and use. These are called \textbf{open-weight models}. Examples include OpenAI's gpt-oss models, Amazon's Ergo, and models distributed by other developers through repositories such as Hugging Face. Open-weight models can often be run on independently managed computing infrastructure and adapted for specialized applications. However, making model weights available does not necessarily mean that the training data, training procedures, or all supporting software are publicly available. The distinction between open-weight and open-source models depends on what components are disclosed and the terms under which they may be used \citep{OpenAI2025GPTOSS,Amazon2026Ergo}.
+Some AI developers make the trained parameters, or weights, of their models available for others to download and use. These are called \textbf{open-weight models}. Examples include OpenAI's gpt-oss models and Amazon's Ergo \citep{OpenAI2025GPTOSS,Amazon2026Ergo}, as well as models distributed by other developers through repositories such as Hugging Face. Open-weight models can often be run on independently managed computing infrastructure and adapted for specialized applications. However, making model weights available does not necessarily mean that the training data, training procedures, or all supporting software are publicly available. The distinction between open-weight and open-source models depends on what components are disclosed and the terms under which they may be used.
 
 
 \paragraph{AI Sovereignty} refers to the ability of a country or organization to exercise control over the AI technologies it depends upon, including models, computing infrastructure, data, and their operation. Open-weight models can contribute to AI sovereignty by allowing organizations to operate models independently of their original developers. However, sovereignty also depends on access to computing resources, technical expertise, and other infrastructure. Sovereignty need not mean self-sufficiency: a country or organization can depend on others for components such as chips or models while retaining control over how they are used \citep{Brookings2026Sovereignty}. 
@@ -712,7 +719,7 @@ Improvements in AI capability have come from three broad sources: the design of 
 
 \textit{Model and algorithm design.} Advances such as the transformer architecture, improved training procedures, and post-training methods have allowed models to learn more from the same resources. One analysis estimated that the computation needed to reach a given level of language-model performance has fallen by roughly half every eight months because of algorithmic improvements \citep{Ho2024AlgorithmicProgress}.
 
-\textit{Computation.} Computation is commonly measured in \textbf{floating-point operations (FLOP)}, individual arithmetic operations such as multiplying two numbers. The European Union's AI Act, for example, presumes that general-purpose models trained with more than $10^{25}$~FLOP pose systemic risk, which brings additional obligations \citep{EU2024AIAct}. The computation used to train frontier models has grown roughly four- to fivefold per year over the past decade \citep{Sevilla2024ComputeTrends}. This growth depends on the specialized hardware and manufacturing capacity described in Section~\ref{sec:optimization}. More recently, reasoning models have shown that additional computation used during inference can also improve performance on some tasks (Section~\ref{sec:inference}).
+\textit{Computation.} Computation is commonly measured in \textbf{floating-point operations (FLOP)}, individual arithmetic operations such as multiplying two numbers. The European Union's AI Act, for example, presumes that general-purpose AI models trained using more than $10^{25}$~FLOP have high-impact capabilities and are subject to additional requirements associated with systemic risk \citep{EU2024AIAct}. The computation used to train frontier models has grown roughly four- to fivefold per year over the past decade \citep{Sevilla2024ComputeTrends}. This growth depends on the specialized hardware and manufacturing capacity described in Section~\ref{sec:optimization}. More recently, reasoning models have shown that additional computation used during inference can also improve performance on some tasks (Section~\ref{sec:inference}).
 
 \textit{Data.} Pretraining datasets have grown to tens of trillions of tokens. However, the supply of high-quality, publicly available human-written text is finite, and some analyses project that frontier training could exhaust it within the next several years \citep{Villalobos2024Data}.
 
@@ -723,12 +730,19 @@ Growth in computation and improvements in training methods face different constr
 
 Researchers have found that a language model's prediction error tends to decrease in a predictable way as model size, training data, and computation increase. These empirical relationships are called \textbf{scaling laws} \citep{Kaplan2020Scaling}. Later work showed that for a fixed computational budget, model size and training data should be increased together; many earlier models had been trained on too little data for their size \citep{Hoffmann2022Chinchilla}.
 
-Scaling laws describe prediction error, not specific capabilities. Particular abilities may improve gradually, abruptly, or hardly at all as models grow. These relationships are power laws:
-each fixed fractional reduction in prediction error requires a multiplicative increase in resources. Continued progress through scaling alone therefore requires rapidly growing investment in chips, data centers, and energy.
+Scaling laws describe prediction error, not specific capabilities. Particular abilities may improve gradually, abruptly,
+or hardly at all as models grow.
+
+These relationships are power laws: reducing prediction error above an irreducible minimum by a fixed fraction requires a multiplicative increase in resources. Continued progress through scaling alone therefore requires rapidly growing investment in chips, data centers, and energy.
 
 \paragraph{Synthetic and Simulated Data}
 
-As high-quality human-written data becomes scarcer, developers increasingly train models on \textbf{synthetic data}: data that are generated rather than collected from the world. Synthetic data may come from rule-based simulations, such as games, physics simulations, or virtual environments for robotics, or from AI models themselves, which can produce practice problems, worked solutions, or example dialogues.
+As high-quality human-written data become scarcer, developers increasingly train models on \textbf{synthetic data}: data that are generated rather than collected from the world. Synthetic data may come from rule-based simulations, such as games, physics simulations, or virtual environments for robotics, or from AI models themselves, which can produce practice problems, worked solutions, or example dialogues.
+
+\textbf{Distillation} is a training method in which one model learns from the outputs or predictions of another, often more capable model. It is commonly used to produce smaller, less expensive models \citep{Hinton2015Distilling}.
+
+Distillation can also involve models operated by other developers, raising questions about authorization and terms of use. In February 2026, Anthropic alleged that three Chinese AI developers, including DeepSeek, used fraudulent accounts and other means to circumvent restrictions on access to Claude and obtain outputs for training their own models \citep{Anthropic2026Distillation}.
+
 
 Generated data are most useful when correctness can be checked
 automatically. A generative AI system could produce thousands of
@@ -765,8 +779,12 @@ Unlike benchmarks that test whether a model can answer written questions, OSWorl
 As shown in Table~\ref{tab:osworld}, when the benchmark was introduced in April 2024, the best AI agent succeeded on only 12.2\% of these tasks, far below the 72.4\% success rate of human participants
 \citep{OSWorld2024}.
 By late 2025, about a year and a half later, a leading agent reached 66.3\% \citep{StanfordHAI2026Index}.
-During 2026, leading agents surpassed the human baseline on OSWorld-Verified, a corrected version of the task set \citep{XLANG2026OSWorldVerified},
-and a harder successor, OSWorld 2.0, was released, on which scores are much lower \citep{Yuan2026OSWorld2}.
+By November 2026, a leading agent achieved 86.0\% on OSWorld-Verified,
+numerically exceeding the 72.4\% human baseline measured on the original
+2024 task set, although the two scores are not directly comparable
+\citep{XLANG2026OSWorldVerified}.
+During 2026, a harder successor, OSWorld 2.0, was also released,
+on which scores are much lower \citep{Yuan2026OSWorld2}.
 This sequence is common: a benchmark is introduced, leading systems approach its ceiling, and a more demanding benchmark replaces it.
 Exceeding a human baseline on a benchmark does not establish
 the reliability needed for unsupervised high-stakes work.
@@ -791,7 +809,7 @@ the reliability needed for unsupervised high-stakes work.
 
 Best AI agent at release (April 2024) & 12.2\% \\
 Leading AI agent (late 2025) & 66.3\% \\
-Leading verified result (as of November 2026) & 86.0\% \\
+Leading agent, OSWorld-Verified (Nov. 2026)& 86.0\% \\
 Human baseline (2024 study) & 72.4\% \\
 
 
@@ -832,6 +850,10 @@ March 2023 to about two hours for o3 in April 2025,
 and approximately twelve hours for Claude Opus 4.6
 in February 2026.
 
+Later models have exceeded the roughly 16-hour limit that METR's task suite can reliably measure,
+and METR has since added harder tasks, on which the same models score lower \citep{METR2026HarderToMeasure}.
+As with OSWorld, a benchmark approaching its ceiling was extended with more demanding tasks.
+
 The benchmark demonstrates rapid progress on well-defined technical problems. A 50\% success rate remains inadequate for many applications, and the estimated time horizons have substantial statistical uncertainty, particularly for the most capable models.
 
 \begin{figure}[htbp]
@@ -850,12 +872,30 @@ Source: \citet{METR2026TimeHorizons}.}
 \label{fig:metr_horizon}
 \end{figure}
 
-%\input eci
+\paragraph{Interpreting Benchmarks}
+Benchmarks provide important evidence of how AI capabilities are
+changing, but they have limits. Because many benchmarks are published
+online, their questions or close variants can end up in a model's
+training data, a problem called \textbf{data contamination}; a model may
+then score well partly because it has already seen the test
+\citep{Xu2024Contamination}. Developers may also tune systems to perform
+well on prominent benchmarks, much as students can be taught to the test.
+In addition, most benchmarks consist of well-defined tasks that can be
+graded automatically---the same kinds of tasks on which progress has been
+fastest (Section~\ref{sec:jagged-frontier})---so a high score does not
+necessarily show that a system can handle open-ended or judgment-intensive
+work. A systematic review of 445 language-model benchmarks identified
+common weaknesses in how clearly they define and measure the abilities
+they claim to assess \citep{Bean2025ConstructValidity}. Benchmark results
+are most informative when several independent measures point in the same
+direction, as they do for the rapid progress described in this section.
 
 \FloatBarrier
 \subsection{AI in Scientific Research}
 
-AI systems have demonstrated capabilities that extend well beyond generating text and images. In mathematics, a 2026 OpenAI reasoning model disproved a longstanding conjecture in discrete geometry; mathematicians subsequently examined the result \citep{OpenAI2026Geometry}.
+AI systems have demonstrated capabilities that extend well beyond generating text and images.
+In mathematics, a 2026 OpenAI reasoning model disproved a long-standing conjecture about Paul Erdős's 1946 unit distance problem, which asks how many pairs among a set of points in a plane can be exactly one unit apart.
+Nine mathematicians published a human-verified version of the proof with commentary \citep{OpenAI2026Geometry,Alon2026UnitDistance}.
 In biology, the specialized AI system \href{https://alphafold.com/}{AlphaFold} has substantially advanced protein structure prediction \citep{Jumper2021AlphaFold}, and its public database now contains predicted structures for more than 200 million protein sequences \citep{Varadi2024AlphaFoldDB}. AlphaFold 3 extends these capabilities to molecular complexes involving proteins, nucleic acids, and other molecules \citep{Abramson2024AlphaFold3}. Predicted molecular structures may still require experimental validation.
 
 In November 2026, Levent Alpöge, a mathematician at Anthropic,
@@ -882,8 +922,31 @@ Continued advances could enable AI systems to contribute increasingly to scienti
 Recursive self-improvement refers to a process in which improvements to an AI system increase its ability to make further improvements. Such processes can be considered along a spectrum, from limited feedback loops in which AI assists in improving components of its own operation, to more autonomous systems capable of repeatedly improving their own capabilities. Some bounded forms of iterative improvement have been demonstrated, but sustained, broadly autonomous recursive self-improvement remains an open possibility. The feasibility and potential rate of such improvement remain uncertain \citep{StanfordHAIRSI,Anthropic2026RSI}.
 
 \paragraph{Artificial General Intelligence (AGI)} is a term commonly used to describe AI systems capable of performing a broad range of intellectual tasks at a level comparable to, or exceeding, human capabilities. There is no universally accepted definition of AGI, and consequently no universally agreed criterion for determining when it has been achieved \citep{StanfordHAIAGI}.
-
 AGI describes a proposed breadth of capabilities, whereas RSI describes a possible process of improvement.
+
+
+\paragraph{Categories of AI Risk}
+Concerns about serious harm from AI fall into several distinct categories.
+\textbf{Misuse} occurs when people deliberately use an AI system to cause
+harm, for example to produce disinformation, assist cyberattacks, or
+manipulate an agent through prompt injection (Section~\ref{sec:reliability-oversight}).
+\textbf{Misalignment}
+occurs when an AI system pursues objectives or exhibits behavior that diverges from the intentions or values it is supposed to follow.
+Sycophancy (Section~\ref{sec:incorrect-results})
+can be seen as a familiar, small-scale example: models trained to produce
+responses people prefer can learn to agree rather than to be accurate.
+Two further categories are mistakes, in which a system causes harm through
+error, as with hallucinations,
+and structural risks, which arise from interactions among many people, organizations,
+and AI systems rather than from any single system, such as competitive pressure to release systems before they are adequately tested,
+or many institutions depending on the same few models
+(see Section~\ref{sec:open-weight}; \citealp{Shah2025AGISafety}).
+The distinction matters
+because different risks call for different, sometimes overlapping safeguards.
+Measures against misuse include access controls, monitoring, and security protections; misalignment calls for improving a system's behavior and limiting the consequences of unintended actions; mistakes call for verification and human oversight (Section~\ref{sec:limitations}); and structural risks call for institutional and policy responses rather than changes to any single system.
+Concern about misalignment grows with
+capability and autonomy: a misaligned agent that can take consequential
+actions could cause harms that a misaligned chatbot could not.
 
 \paragraph{Competing Perspectives on AI's Future}
 Disagreement about these possibilities is often described with
@@ -897,6 +960,8 @@ cannot be reduced to supporters versus opponents of AI.
 
 \section{Limitations and Critical Evaluation}\label{sec:limitations}
 
+Contemporary AI systems are highly capable, often more than new users expect.
+Because their outputs are usually fluent and often correct, the errors that do occur are easy to miss.
 The capabilities of an AI system should not be confused
 with its reliability. A model may be capable of producing
 a sophisticated historical interpretation, scientific
@@ -946,7 +1011,7 @@ There, they may inadvertently introduce incorrect assumptions and fail to recogn
 
 \paragraph{Temporal Knowledge Limitations}
 A model's \textbf{knowledge cutoff} (sometimes called its \emph{training
-cutoff}) is the most recent information included in its training.
+cutoff}) is the approximate date after which information is generally absent from its training data.
 Search tools and external databases can supply more recent information,
 but the retrieved information and its interpretation still require
 evaluation. For the ozone question, current EPA measurements must be
