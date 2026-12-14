@@ -2,11 +2,9 @@
 % Requires \usepackage{tikz}; \usetikzlibrary{arrows.meta,positioning,calc}
 % Insert using \input{optimization_figure.tex} after the two-paragraph
 % discussion beginning "Training as an Optimization Problem".
-\begin{figure}[tbp]
+\begin{figure}[!htbp]
 \centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[font=\sffamily\footnotesize,>=Latex,
-alt={Two examples of optimization. On the left, changing the visiting order produces a shorter traveling-salesman route. On the right, adjusting neural-network weights reduces loss along an illustrative direction in parameter space.}]
+\begin{tikzpicture}[font=\sffamily\footnotesize,>=Latex]
   % Panel (a): a route and a nearby shorter route, drawn with the same cities.
   \begin{scope}[shift={(0,0)}]
     \node[anchor=west,font=\sffamily\bfseries] at (0,3.65)
@@ -22,9 +20,13 @@ alt={Two examples of optimization. On the left, changing the visiting order prod
       \coordinate (D) at (.93,2.49);
       \coordinate (E) at (.12,1.37);
       \draw[orange!85!black,line width=1.15pt] (A)--(B)--(D)--(C)--(E)--cycle;
-      \foreach \p/\name in {A/A,B/B,C/C,D/D,E/E} {
+      \foreach \p in {A,B,C,D,E} {
         \draw[fill=white,draw=blue!70!black,line width=.7pt] (\p) circle (2.8pt);
-        \node[font=\tiny,anchor=west] at ($ (\p)+(.09,.02) $) {\name};
+      }
+      % Labels are placed away from the edges: A below, D to the left.
+      \foreach \p/\anc/\dx/\dy in {A/north/0/-.09, B/west/.09/.02,
+          C/west/.09/.02, D/east/-.09/.02, E/west/.09/.02} {
+        \node[font=\tiny,anchor=\anc] at ($ (\p)+(\dx,\dy) $) {\p};
       }
     \end{scope}
     \begin{scope}[shift={(3.4,.35)}]
@@ -34,9 +36,13 @@ alt={Two examples of optimization. On the left, changing the visiting order prod
       \coordinate (D) at (.93,2.49);
       \coordinate (E) at (.12,1.37);
       \draw[teal!70!black,line width=1.15pt] (A)--(B)--(C)--(D)--(E)--cycle;
-      \foreach \p/\name in {A/A,B/B,C/C,D/D,E/E} {
+      \foreach \p in {A,B,C,D,E} {
         \draw[fill=white,draw=blue!70!black,line width=.7pt] (\p) circle (2.8pt);
-        \node[font=\tiny,anchor=west] at ($ (\p)+(.09,.02) $) {\name};
+      }
+      % Labels are placed away from the edges: A below, D to the left.
+      \foreach \p/\anc/\dx/\dy in {A/north/0/-.09, B/west/.09/.02,
+          C/west/.09/.02, D/east/-.09/.02, E/west/.09/.02} {
+        \node[font=\tiny,anchor=\anc] at ($ (\p)+(\dx,\dy) $) {\p};
       }
     \end{scope}
     \draw[->,gray!70!black,line width=.9pt] (2.91,1.65)--(3.27,1.65);
@@ -45,7 +51,7 @@ alt={Two examples of optimization. On the left, changing the visiting order prod
   \end{scope}
 
   % Panel (b): illustrative cross-section of a continuously varying loss.
-  \begin{scope}[shift={(7.65,0)}]
+  \begin{scope}[shift={(7.40,0)}]
     \node[anchor=west,font=\sffamily\bfseries] at (0,3.65)
       {(b) Neural-network training: lower the loss};
     \draw[->,gray!80!black] (.48,.46)--(6.40,.46);
@@ -68,8 +74,7 @@ alt={Two examples of optimization. On the left, changing the visiting order prod
     }
     \node[font=\scriptsize,anchor=west] at (5.17,2.20) {Start};
   \end{scope}
-\end{tikzpicture}%
-}
+\end{tikzpicture}
 \caption{Two kinds of optimization. (a) In the traveling salesman problem,
 changing the order of visits can shorten a route through the same cities.
 The alternatives are discrete routes. (b) In neural-network training,
